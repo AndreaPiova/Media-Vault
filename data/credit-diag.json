@@ -1,0 +1,25 @@
+{
+ "tmdb": {
+  "s": 200,
+  "t": 0.2,
+  "b": "{\"page\":1,\"results\":[{\"adult\":false,\"gender\":2,\"id\":84840,\"known_for_department\":\"Writing\",\"name\":\"Eiichiro Oda\",\"original_name\":\"尾田栄一郎\",\"popularity\":1.4783,\"profile_path\":null,\"known_for\":[{\"adult\":false,\"backdrop_path\":\"/2rmK7mnchw9Xr3XdiTFSxTTLXqv"
+ },
+ "wiki": {
+  "s": 200,
+  "t": 0.2,
+  "b": "{\"batchcomplete\":\"\",\"continue\":{\"gsroffset\":2,\"continue\":\"gsroffset||\"},\"query\":{\"pages\":{\"360756\":{\"pageid\":360756,\"ns\":0,\"title\":\"Eiichiro Oda\",\"index\":1},\"80515839\":{\"pageid\":80515839,\"ns\":0,\"title\":\"Wanted! Eiichiro Oda Before One Piece\",\"index\":"
+ },
+ "jikan": {
+  "err": "HTTPSConnectionPool(host='api.jikan.moe', port=443): Max retries exceeded with url: /v4/people?q=Eiichiro+Oda&limit=2 (Caused by NewConnectionError(\"HTTPSConnection(host='api.jikan.moe', port=443): Fa",
+  "t": 20.3
+ },
+ "anilist_get": {
+  "s": 404,
+  "t": 0.1,
+  "b": "{\"data\":null,\"errors\":[{\"message\":\"Not Found.\",\"hint\":\"Use POST request to access graphql subdomain.\",\"status\":404}]}"
+ },
+ "anilist": {
+  "s": 404,
+  "b": "{\"errors\":[{\"message\":\"Not Found.\",\"status\":404,\"locations\":[{\"line\":1,\"column\":7}]}],\"data\":{\"Staff\":null}}"
+ }
+}
