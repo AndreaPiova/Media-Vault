@@ -1,12 +1,7 @@
 {
  "report": {
-  "dbg": {
-   "ani_Eiichiro Oda": "{\"data\":{\"Page\":{\"staff\":[]}}}",
-   "ani_Yusei Matsui": "{\"data\":{\"Page\":{\"staff\":[]}}}",
-   "ani_Yasuki Tanaka": "{\"data\":{\"Page\":{\"staff\":[{\"id\":97521,\"name\":{\"full\":\"Yasuki Tanaka\",\"alternative\":[\"\\ud0c0\\ub098\\uce74 \\uc57c\\uc2a4\\ud0a4\"]},\"image\":{\"large\":\"https:\\/\\/s4.anilist.co\\/file\\/anilistcdn\\/staff\\/large\\",
-   "ani_Shogo Kinugasa": "{\"data\":{\"Page\":{\"staff\":[]}}}"
-  },
-  "trovate": 4,
+  "dbg": {},
+  "trovate": 13,
   "mancanti": [
    "tmdb|Michael J. Leeson",
    "tmdb|Brian Yorkey",
@@ -27,25 +22,14 @@
    "tmdb|Laurie Nunn",
    "tmdb|Arunabh Kumar",
    "tmdb|Shreyansh Pandey",
-   "staff|Eiichiro Oda",
-   "staff|Yusei Matsui",
    "staff|Yasuki Tanaka",
-   "staff|Shogo Kinugasa",
-   "staff|Yuji Kaku",
    "staff|Chugong",
-   "staff|Yusuke Nomura",
    "staff|Bandai Namco",
    "staff|Toru Naomura",
    "staff|Yokkaichi",
-   "staff|Yusuke Kishi",
-   "staff|Yugo Kobayashi",
-   "staff|Kazue Kato",
    "staff|Atsushi Ohkubo",
    "staff|Daisuke Aizawa",
    "staff|Magica Quartet",
-   "staff|Sousuke Toka",
-   "staff|Shuichi Aso",
-   "staff|Chuya Koyama",
    "staff|Kana Akatsuki",
    "staff|Usonan",
    "studio|Flint Sugar",
@@ -54,19 +38,19 @@
    "staff|Hirotsugu Katou",
    "staff|Yuuta Hiraoka",
    "staff|Takeshi Katsurada",
-   "staff|Shuu",
    "staff|Aneko Yusagi",
    "studio|CygamesPictures",
    "studio|Samsara Studio",
    "publisher|Panini Comics (Planet Manga)",
+   "publisher|Star Comics",
    "staff|Hajime Inoryu",
-   "staff|Ryosuke Takeuchi",
    "staff|Hao Fan",
    "staff|Wei CC",
    "staff|Jian Shen Wu Di",
    "staff|Hu-Sang Jo",
    "staff|Cho-seonsaengnim",
    "staff|Kkulzzak",
+   "staff|Han Jung Hoon",
    "staff|Bak Jong Hee",
    "staff|Sing Shong",
    "staff|YC",
@@ -82,9 +66,7 @@
    200,
    200
   ],
-  "weak": [
-   "Han Jung Hoon"
-  ]
+  "weak": []
  },
  "res": {
   "Michael J. Leeson": null,
@@ -106,37 +88,80 @@
   "Laurie Nunn": null,
   "Arunabh Kumar": null,
   "Shreyansh Pandey": null,
-  "Eiichiro Oda": null,
-  "Yusei Matsui": null,
-  "Yasuki Tanaka": null,
-  "Shogo Kinugasa": null,
-  "Yuji Kaku": null,
-  "Chugong": null,
-  "Yusuke Nomura": null,
-  "Eightbit": {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/8bit_studio_logo_new.png/330px-8bit_studio_logo_new.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "src": "wiki-en",
-   "note": "Eight Bit (studio) | Japanese animation studio",
+  "Eiichiro Oda": {
+   "url": "https://s4.anilist.co/file/anilistcdn/staff/large/n96881-Cyv6wFJxpDw7.png",
+   "src": "anilist",
+   "note": "Eiichirou Oda fav 13017 (1)",
    "weak": false
   },
-  "Kohei Horikoshi": {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/K%C5%8Dhei_Horikoshi_sign.svg/330px-K%C5%8Dhei_Horikoshi_sign.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "src": "wiki-en",
-   "note": "Kōhei Horikoshi | Japanese manga artist primarily known for his work My Hero Academia",
+  "Yusei Matsui": {
+   "url": "https://s4.anilist.co/file/anilistcdn/staff/large/n98152-SKSMdvSXkZJ9.jpg",
+   "src": "anilist",
+   "note": "Yuusei Matsui fav 193 (1)",
+   "weak": false
+  },
+  "Yasuki Tanaka": null,
+  "Shogo Kinugasa": {
+   "url": "https://s4.anilist.co/file/anilistcdn/staff/large/n113215-ZFr2vSw6K5T9.png",
+   "src": "anilist",
+   "note": "Shougo Kinugasa fav 398 (1)",
+   "weak": false
+  },
+  "Yuji Kaku": {
+   "url": "https://s4.anilist.co/file/anilistcdn/staff/large/119118-DsoMpq8kzSio.jpg",
+   "src": "anilist",
+   "note": "Yuuji Kaku fav 558 (1)",
+   "weak": false
+  },
+  "Chugong": null,
+  "Yusuke Nomura": {
+   "url": "https://s4.anilist.co/file/anilistcdn/staff/large/n118764-I3fXa2QzPyYp.jpg",
+   "src": "anilist",
+   "note": "Yuusuke Nomura fav 291 (1)",
    "weak": false
   },
   "Bandai Namco": null,
   "Toru Naomura": null,
   "Yokkaichi": null,
-  "Yusuke Kishi": null,
-  "Yugo Kobayashi": null,
-  "Kazue Kato": null,
+  "Yusuke Kishi": {
+   "url": "https://s4.anilist.co/file/anilistcdn/staff/large/16133.jpg",
+   "src": "anilist",
+   "note": "Yuusuke Kishi fav 39 (1)",
+   "weak": false
+  },
+  "Yugo Kobayashi": {
+   "url": "https://s4.anilist.co/file/anilistcdn/staff/large/n131439-DT6LfxQHeFHC.png",
+   "src": "anilist",
+   "note": "Yuugo Kobayashi fav 97 (1)",
+   "weak": false
+  },
+  "Kazue Kato": {
+   "url": "https://s4.anilist.co/file/anilistcdn/staff/large/n103052-T8XKyl2WtiDu.jpg",
+   "src": "anilist",
+   "note": "Kazue Katou fav 207 (1)",
+   "weak": false
+  },
   "Atsushi Ohkubo": null,
   "Daisuke Aizawa": null,
   "Magica Quartet": null,
-  "Sousuke Toka": null,
-  "Shuichi Aso": null,
-  "Chuya Koyama": null,
+  "Sousuke Toka": {
+   "url": "https://s4.anilist.co/file/anilistcdn/staff/large/n153469-j5URg9G80zEg.jpg",
+   "src": "anilist",
+   "note": "Sousuke Touka fav 23 (1)",
+   "weak": false
+  },
+  "Shuichi Aso": {
+   "url": "https://s4.anilist.co/file/anilistcdn/staff/large/104030-qIXeyfTy19me.jpg",
+   "src": "anilist",
+   "note": "Shuuichi Asou fav 161 (1)",
+   "weak": false
+  },
+  "Chuya Koyama": {
+   "url": "https://s4.anilist.co/file/anilistcdn/staff/large/102969-hHlfl1k30Ugt.jpg",
+   "src": "anilist",
+   "note": "Chuuya Koyama fav 42 (1)",
+   "weak": false
+  },
   "Kana Akatsuki": null,
   "Usonan": null,
   "Flint Sugar": null,
@@ -145,31 +170,31 @@
   "Hirotsugu Katou": null,
   "Yuuta Hiraoka": null,
   "Takeshi Katsurada": null,
-  "Shuu": null,
+  "Shuu": {
+   "url": "https://s4.anilist.co/file/anilistcdn/staff/large/n132186-rLJDuVnpA0ux.jpg",
+   "src": "anilist",
+   "note": "Shuu fav 22 (1)",
+   "weak": false
+  },
   "Aneko Yusagi": null,
   "CygamesPictures": null,
   "Samsara Studio": null,
   "Panini Comics (Planet Manga)": null,
-  "Star Comics": {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Star_Comics_logo.png/330px-Star_Comics_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "src": "wiki-en",
-   "note": "Star Comics | Marvel Comics imprint",
+  "Star Comics": null,
+  "Hajime Inoryu": null,
+  "Ryosuke Takeuchi": {
+   "url": "https://s4.anilist.co/file/anilistcdn/staff/large/n107823-iMMjbMt8SPpA.png",
+   "src": "anilist",
+   "note": "Ryousuke Takeuchi fav 46 (1)",
    "weak": false
   },
-  "Hajime Inoryu": null,
-  "Ryosuke Takeuchi": null,
   "Hao Fan": null,
   "Wei CC": null,
   "Jian Shen Wu Di": null,
   "Hu-Sang Jo": null,
   "Cho-seonsaengnim": null,
   "Kkulzzak": null,
-  "Han Jung Hoon": {
-   "url": "https://image.tmdb.org/t/p/w185/Vd0hasr016rN8VwRoZbEfmCoGR.jpg",
-   "src": "tmdb",
-   "note": "Acting pop 0 (1 omonimi)",
-   "weak": true
-  },
+  "Han Jung Hoon": null,
   "Bak Jong Hee": null,
   "Sing Shong": null,
   "YC": null,
