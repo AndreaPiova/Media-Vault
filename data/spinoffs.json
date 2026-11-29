@@ -1,0 +1,792 @@
+{
+ "fear_the_walking_dead": {
+  "tmdb": 62286,
+  "titolo": "Fear the Walking Dead",
+  "status": "Ended",
+  "anno": "2015",
+  "fine": "2023",
+  "runtime": [],
+  "trama": "I primi segnali dell'apocalisse zombi cominciano a manifestarsi nella città di Los Angeles e i membri di una famiglia disfunzionale sono costretti a riunirsi per affrontare la catastrofe. Spin off della fortunata serie televisiva The Walking Dead.",
+  "generi_it": [
+   "Action & Adventure",
+   "Dramma"
+  ],
+  "generi_en": [
+   "Action & Adventure",
+   "Drama"
+  ],
+  "creatori": [
+   "Robert Kirkman",
+   "Dave Erickson"
+  ],
+  "rete": [
+   "AMC"
+  ],
+  "stagioni": [
+   {
+    "n": 1,
+    "ep": 6,
+    "anno": "2015",
+    "trama": ""
+   },
+   {
+    "n": 2,
+    "ep": 15,
+    "anno": "2016",
+    "trama": ""
+   },
+   {
+    "n": 3,
+    "ep": 16,
+    "anno": "2017",
+    "trama": ""
+   },
+   {
+    "n": 4,
+    "ep": 16,
+    "anno": "2018",
+    "trama": ""
+   },
+   {
+    "n": 5,
+    "ep": 16,
+    "anno": "2019",
+    "trama": ""
+   },
+   {
+    "n": 6,
+    "ep": 16,
+    "anno": "2020",
+    "trama": "Nella sesta stagione, divisi tra i vari insediamenti di Virginia, i membri del gruppo lottano per sopravvivere lontani gli uni dagli altri aggrappandosi a ciò che sono e a ciò in cui credevano un tempo."
+   },
+   {
+    "n": 7,
+    "ep": 16,
+    "anno": "2021",
+    "trama": "Teddy ha realizzato la sua visione di \"La Fine\" quando ha fatto esplodere testate nucleari nel paesaggio del Texas, ma spetterà a coloro che sono sopravvissuti decidere come sarà \"L'Inizio\". E dovranno farlo in un mondo privo di luce e speranza, dove l'aria esterna è mortale quanto i camminatori che devono affrontare. I sopravvissuti scopriranno chi sono veramente e di cosa sono fatti veramente. Alcuni saranno all'altezza della situazione, altri troveranno un nuovo scopo e altri ancora ridefiniranno se stessi, anche se ciò avrà un costo terribile per coloro che una volta consideravano una famiglia."
+   },
+   {
+    "n": 8,
+    "ep": 12,
+    "anno": "2023",
+    "trama": "Morgan, Madison e gli altri che hanno portato sull'isola vivono sotto il cinico dominio di PADRE. Con i nostri personaggi demoralizzati e abbattuti, il compito di riaccendere la fiducia in un mondo migliore spetta alla persona che Morgan e Madison hanno deciso di salvare in primo luogo: la figlia di Morgan, Mo."
+   }
+  ],
+  "cast": [
+   {
+    "nome": "Colman Domingo",
+    "foto": "https://image.tmdb.org/t/p/w185/t0cgfvtA7Thxnrtj5baRi656zlc.jpg",
+    "ep": 113
+   },
+   {
+    "nome": "Alycia Debnam-Carey",
+    "foto": "https://image.tmdb.org/t/p/w185/upeSfJVt6IW0H8RzJ39iVHDh09d.jpg",
+    "ep": 102
+   },
+   {
+    "nome": "Danay García",
+    "foto": "https://image.tmdb.org/t/p/w185/iS4vwXHoPhOdwUQS7J9kplitvlh.jpg",
+    "ep": 98
+   },
+   {
+    "nome": "Rubén Blades",
+    "foto": "https://image.tmdb.org/t/p/w185/kOgVo3qDJ9jXgIZJRJI3I1bm6sA.jpg",
+    "ep": 82
+   },
+   {
+    "nome": "Lennie James",
+    "foto": "https://image.tmdb.org/t/p/w185/lUcouck90jXNzyJr5uBJJiYMHAN.jpg",
+    "ep": 76
+   },
+   {
+    "nome": "Jenna Elfman",
+    "foto": "https://image.tmdb.org/t/p/w185/AsXlf2XtVF3tyx0GrUPRq72NLIa.jpg",
+    "ep": 76
+   },
+   {
+    "nome": "Kim Dickens",
+    "foto": "https://image.tmdb.org/t/p/w185/yr6kstI1hdLP6LXz2xyBB4ovduj.jpg",
+    "ep": 66
+   },
+   {
+    "nome": "Alexa Nisenson",
+    "foto": "https://image.tmdb.org/t/p/w185/cYPNgnUg9qlfcobeGMg5AoUNthQ.jpg",
+    "ep": 61
+   },
+   {
+    "nome": "Austin Amelio",
+    "foto": "https://image.tmdb.org/t/p/w185/y4QTXuSSmD99n8dinMiTRBkUnAp.jpg",
+    "ep": 60
+   },
+   {
+    "nome": "Karen David",
+    "foto": "https://image.tmdb.org/t/p/w185/zi4fUbrhvXqufdR4Ws7WflNUGLs.jpg",
+    "ep": 60
+   }
+  ],
+  "creatori_foto": [
+   {
+    "nome": "Robert Kirkman",
+    "foto": "https://image.tmdb.org/t/p/w185/ulYOkxtk8lUvg4Ltkg2q22ibg4R.jpg"
+   },
+   {
+    "nome": "Dave Erickson",
+    "foto": "https://image.tmdb.org/t/p/w185/3xI9ngMIgBKoxXPvPsjmPny49bb.jpg"
+   }
+  ],
+  "img": {
+   "poster": true,
+   "backdrop": true,
+   "s1": true,
+   "s2": true,
+   "s3": true,
+   "s4": true,
+   "s5": true,
+   "s6": true,
+   "s7": true,
+   "s8": true
+  }
+ },
+ "the_walking_dead_world_beyond": {
+  "tmdb": 94305,
+  "titolo": "The Walking Dead: World Beyond",
+  "status": "Ended",
+  "anno": "2020",
+  "fine": "2021",
+  "runtime": [
+   43
+  ],
+  "trama": "The Walking Dead: World Beyond è una serie televisiva statunitense prodotta dal 2020. Si tratta di uno spin-off della serie televisiva The Walking Dead, basata sul fumetto omonimo di Robert Kirkman, Tony Moore e Charlie Adlard e racconta la storia 10 anni dopo l'apocalisse.  La serie, ambientata in Nebraska dieci anni dopo l'apocalisse, ha come protagonisti principali 2 giovani ragazze e si concentra sulla \"prima generazione a raggiungere l'età adulta nell'apocalisse come la conosciamo\". Alcuni diventeranno eroi. Alcuni diventeranno cattivi. Alla fine, tutti saranno cambiati per sempre. Cresciuti e cementati nelle loro identità, sia buoni che cattivi.",
+  "generi_it": [
+   "Dramma",
+   "Sci-Fi & Fantasy"
+  ],
+  "generi_en": [
+   "Drama",
+   "Sci-Fi & Fantasy"
+  ],
+  "creatori": [
+   "Scott M. Gimple",
+   "Matthew Negrete"
+  ],
+  "rete": [
+   "AMC"
+  ],
+  "stagioni": [
+   {
+    "n": 1,
+    "ep": 10,
+    "anno": "2020",
+    "trama": "Adolescenti che vivono in una comunità al riparo dai pericoli dell'apocalisse ricevono un messaggio che li spinge ad abbandonare la sicurezza dell'unica casa che hanno mai conosciuto e ad intraprendere un viaggio attraverso l'America per salvare il padre di due di loro."
+   },
+   {
+    "n": 2,
+    "ep": 10,
+    "anno": "2021",
+    "trama": "La seconda stagione di The Walking Dead: World Beyond conclude l’epica storia di Iris, Hope, Elton e Silas. Mentre affrontano il misterioso esercito della Civica Repubblica, gli obiettivi cambiano, i legami nascono e si sciolgono e l’innocenza viene sia persa sia ritrovata."
+   }
+  ],
+  "cast": [
+   {
+    "nome": "Aliyah Royale",
+    "foto": "https://image.tmdb.org/t/p/w185/uAEwTLQhICpVLVLfRw4aiatta72.jpg",
+    "ep": 20
+   },
+   {
+    "nome": "Alexa Mansour",
+    "foto": "https://image.tmdb.org/t/p/w185/xm0qZi9pqYbmhFz2YiijCnbilSv.jpg",
+    "ep": 20
+   },
+   {
+    "nome": "Hal Cumpston",
+    "foto": "https://image.tmdb.org/t/p/w185/vCXpWvEuYUqYpDZflgwtwR9pMQ8.jpg",
+    "ep": 20
+   },
+   {
+    "nome": "Nicolas Cantu",
+    "foto": "https://image.tmdb.org/t/p/w185/ySFxLOQ9ejiZddviRVf9bhZvDsf.jpg",
+    "ep": 20
+   },
+   {
+    "nome": "Nico Tortorella",
+    "foto": "https://image.tmdb.org/t/p/w185/nYgS6myBXjMSwR7CsThjxtL9B3w.jpg",
+    "ep": 20
+   },
+   {
+    "nome": "Annet Mahendru",
+    "foto": "https://image.tmdb.org/t/p/w185/kEeokLN5vJsOdKSEFaN36qlzCRa.jpg",
+    "ep": 20
+   },
+   {
+    "nome": "Julia Ormond",
+    "foto": "https://image.tmdb.org/t/p/w185/u7Oz6nHfMSlXuT34K7Ffp4f2qgP.jpg",
+    "ep": 20
+   },
+   {
+    "nome": "Ted Sutherland",
+    "foto": "https://image.tmdb.org/t/p/w185/zwE7HK1sahHPm0BeupKWFd7HhSy.jpg",
+    "ep": 15
+   },
+   {
+    "nome": "Joe Holt",
+    "foto": "https://image.tmdb.org/t/p/w185/eA65Gimsbz2HpyBVbypQTBmB7fH.jpg",
+    "ep": 14
+   },
+   {
+    "nome": "Natalie Gold",
+    "foto": "https://image.tmdb.org/t/p/w185/x6x5kpWUUJ15In9SHeWeNRcYy3y.jpg",
+    "ep": 13
+   }
+  ],
+  "creatori_foto": [
+   {
+    "nome": "Scott M. Gimple",
+    "foto": "https://image.tmdb.org/t/p/w185/3i8X7w3B38ZM1xqrFwjV7sIUkr3.jpg"
+   }
+  ],
+  "img": {
+   "poster": true,
+   "backdrop": true,
+   "s1": true,
+   "s2": true
+  }
+ },
+ "tales_of_the_walking_dead": {
+  "tmdb": 136248,
+  "titolo": "Tales of the Walking Dead",
+  "status": "Canceled",
+  "anno": "2022",
+  "fine": "2022",
+  "runtime": [],
+  "trama": "Serie antologica a episodi con episodi autoconclusivi di un'ora incentrati sia su personaggi nuovi che già presenti nel mondo della serie originale. La serie mostra le particolari vite dei personaggi mesi e anni dopo l'apocalisse e come ognuno di essi affronta gli orrori del sopravvivere tra i vaganti in modi inaspettati. I conflitti interpersonali presenti in ogni episodio metteranno alla prova la loro abilità di superare le avversità e mettere alla prova la propria volontà di sopravvivere.",
+  "generi_it": [
+   "Dramma",
+   "Action & Adventure",
+   "Sci-Fi & Fantasy"
+  ],
+  "generi_en": [
+   "Drama",
+   "Action & Adventure",
+   "Sci-Fi & Fantasy"
+  ],
+  "creatori": [
+   "Channing Powell",
+   "Scott M. Gimple"
+  ],
+  "rete": [
+   "AMC"
+  ],
+  "stagioni": [
+   {
+    "n": 1,
+    "ep": 6,
+    "anno": "2022",
+    "trama": ""
+   }
+  ],
+  "cast": [
+   {
+    "nome": "Olivia Munn",
+    "foto": "https://image.tmdb.org/t/p/w185/ha4W3WfxBopQK2FZmVochNrN1GT.jpg",
+    "ep": 1
+   },
+   {
+    "nome": "Terry Crews",
+    "foto": "https://image.tmdb.org/t/p/w185/pxTY4SglLo5hFcMH00MxPeC5u55.jpg",
+    "ep": 1
+   },
+   {
+    "nome": "Parker Posey",
+    "foto": "https://image.tmdb.org/t/p/w185/eWZbjpBmdW4nb2Fo3ekqABGqpzm.jpg",
+    "ep": 1
+   },
+   {
+    "nome": "Jillian Bell",
+    "foto": "https://image.tmdb.org/t/p/w185/v3oJlWGjdV3aHNXtGjWea3X1Tov.jpg",
+    "ep": 1
+   },
+   {
+    "nome": "Samantha Morton",
+    "foto": "https://image.tmdb.org/t/p/w185/kHSfnDFbfeKah823y0Gr14lbt31.jpg",
+    "ep": 1
+   },
+   {
+    "nome": "Danny Ramirez",
+    "foto": "https://image.tmdb.org/t/p/w185/7ZvcfWA5O5ULiupbHZtGGEPwnpI.jpg",
+    "ep": 1
+   },
+   {
+    "nome": "Daniella Pineda",
+    "foto": "https://image.tmdb.org/t/p/w185/o8h5qbyy8A0zKTRN57YOlQOafyQ.jpg",
+    "ep": 1
+   },
+   {
+    "nome": "Jessie T. Usher",
+    "foto": "https://image.tmdb.org/t/p/w185/iiu9dkYEkHJPMf7TzbrhhgwRvlt.jpg",
+    "ep": 1
+   },
+   {
+    "nome": "Embeth Davidtz",
+    "foto": "https://image.tmdb.org/t/p/w185/nwsdu9lOsKJ5v9RwOCc7kAiuxSO.jpg",
+    "ep": 1
+   },
+   {
+    "nome": "Loan Chabanol",
+    "foto": "https://image.tmdb.org/t/p/w185/ufDSnBKJRw70MkO66zhZfLsfH8y.jpg",
+    "ep": 1
+   }
+  ],
+  "creatori_foto": [
+   {
+    "nome": "Scott M. Gimple",
+    "foto": "https://image.tmdb.org/t/p/w185/3i8X7w3B38ZM1xqrFwjV7sIUkr3.jpg"
+   }
+  ],
+  "img": {
+   "poster": true,
+   "backdrop": true,
+   "s1": true
+  }
+ },
+ "the_walking_dead_dead_city": {
+  "tmdb": 194583,
+  "titolo": "The Walking Dead: Dead City",
+  "status": "Returning Series",
+  "anno": "2023",
+  "fine": "2026",
+  "runtime": [],
+  "trama": "Maggie e Negan attraversano una Manhattan postapocalittica, isolata da tempo dalla terraferma. La città in rovina è piena di morti e di abitanti che hanno creato un mondo di anarchia, pericolo, bellezza e terrore.",
+  "generi_it": [
+   "Action & Adventure",
+   "Dramma",
+   "Sci-Fi & Fantasy"
+  ],
+  "generi_en": [
+   "Action & Adventure",
+   "Drama",
+   "Sci-Fi & Fantasy"
+  ],
+  "creatori": [
+   "Eli Jorné"
+  ],
+  "rete": [
+   "AMC"
+  ],
+  "stagioni": [
+   {
+    "n": 1,
+    "ep": 6,
+    "anno": "2023",
+    "trama": "Maggie e Negan, alleati loro malgrado, si recano nella Manhattan post-apocalittica, isolata da tempo dalla terraferma. New York City è invasa da zombie e sopravvissuti che hanno trasformato la città nel loro mondo."
+   },
+   {
+    "n": 2,
+    "ep": 8,
+    "anno": "2025",
+    "trama": "Nella seconda stagione, nella crescente guerra per il controllo di Manhattan, Maggie e Negan si ritrovano intrappolati su fronti opposti. Quando i loro percorsi si intrecciano, scoprono che la via d'uscita per entrambi è più complicata e straziante di quanto avessero mai immaginato."
+   },
+   {
+    "n": 3,
+    "ep": 8,
+    "anno": "2026",
+    "trama": "Nella terza stagione, Maggie e Negan mettono finalmente da parte le loro divergenze per costruire la prima comunità fiorente a Manhattan dall’inizio dell’apocalisse, ma quando in città comincia a regnare il caos, sono costretti a chiedersi: hanno imparato dalle loro vecchie ferite o il loro passato oscuro segnerà la rovina dell’intera città?"
+   }
+  ],
+  "cast": [
+   {
+    "nome": "Lauren Cohan",
+    "foto": "https://image.tmdb.org/t/p/w185/8WPbj506873QzrKwUFbjjniLuvD.jpg",
+    "ep": 22
+   },
+   {
+    "nome": "Jeffrey Dean Morgan",
+    "foto": "https://image.tmdb.org/t/p/w185/m8bdrmh6ExDCGQ64E83mHg002YV.jpg",
+    "ep": 22
+   },
+   {
+    "nome": "Logan Kim",
+    "foto": "https://image.tmdb.org/t/p/w185/enI1CJeXSKOSTvC4mp945xxGU9X.jpg",
+    "ep": 21
+   },
+   {
+    "nome": "Željko Ivanek",
+    "foto": "https://image.tmdb.org/t/p/w185/xLv19n8UvGJLxI7Z6RIv9eNXGmf.jpg",
+    "ep": 15
+   },
+   {
+    "nome": "Gaius Charles",
+    "foto": "https://image.tmdb.org/t/p/w185/jv3yclr8GMW0krvEIF9k5F298KU.jpg",
+    "ep": 15
+   },
+   {
+    "nome": "Mahina Napoleon",
+    "foto": "https://image.tmdb.org/t/p/w185/yVP4aniJbEHyDoKMsl4sbGuGszd.jpg",
+    "ep": 14
+   },
+   {
+    "nome": "Lisa Emery",
+    "foto": "https://image.tmdb.org/t/p/w185/n1BUX990xFUXtvY8fDkbUox6sHh.jpg",
+    "ep": 12
+   },
+   {
+    "nome": "Raúl Castillo",
+    "foto": "https://image.tmdb.org/t/p/w185/wyxl5HtyjeJRXkE89LtsItQhPHN.jpg",
+    "ep": 8
+   },
+   {
+    "nome": "Aimee Garcia",
+    "foto": "https://image.tmdb.org/t/p/w185/n0hKZHujbdzjkti2y4s7w48boTB.jpg",
+    "ep": 8
+   },
+   {
+    "nome": "Dascha Polanco",
+    "foto": "https://image.tmdb.org/t/p/w185/bIIjxz1EKZEtHeGjju82FkObyl2.jpg",
+    "ep": 8
+   }
+  ],
+  "creatori_foto": [
+   {
+    "nome": "Eli Jorné",
+    "foto": "https://image.tmdb.org/t/p/w185/79Q8l988wG8oWoEclwbic2TyQzI.jpg"
+   }
+  ],
+  "img": {
+   "poster": true,
+   "backdrop": true,
+   "s1": true,
+   "s2": true,
+   "s3": true
+  }
+ },
+ "the_walking_dead_daryl_dixon": {
+  "tmdb": 211684,
+  "titolo": "The Walking Dead: Daryl Dixon",
+  "status": "Returning Series",
+  "anno": "2023",
+  "fine": "2025",
+  "runtime": [],
+  "trama": "Daryl approda in Francia e fatica a ricostruire come è arrivato lì e perché. La serie segue il suo viaggio attraverso una Francia distrutta ma resistente mentre spera di trovare un modo per tornare a casa. Durante il viaggio, però, le connessioni che forma lungo il percorso complicano il suo piano finale.",
+  "generi_it": [
+   "Sci-Fi & Fantasy",
+   "Action & Adventure",
+   "Dramma"
+  ],
+  "generi_en": [
+   "Sci-Fi & Fantasy",
+   "Action & Adventure",
+   "Drama"
+  ],
+  "creatori": [
+   "David Zabel"
+  ],
+  "rete": [
+   "AMC"
+  ],
+  "stagioni": [
+   {
+    "n": 1,
+    "ep": 6,
+    "anno": "2023",
+    "trama": "Dopo la sua partenza dal Commonwealth, Daryl Dixon approda in Francia. Qui suscita le ire di un movimento autocratico frammentato, ma in crescita e con sede a Parigi, mettendo in pericolo un giovane ragazzo al centro di un movimento religioso benevolo."
+   },
+   {
+    "n": 2,
+    "ep": 6,
+    "anno": "2024",
+    "trama": "La seconda stagione segue Daryl Dixon e Carol Peletier mentre entrambi affrontano vecchi demoni, mentre lei lotta per ritrovare il suo amico e lui lotta con la sua decisione di rimanere in Francia, causando tensioni al Nido. Inoltre, il movimento di Genet prende slancio, mettendo Pouvoir in violenta rotta di collisione con l'Unione della Speranza nella lotta per il futuro della Francia."
+   },
+   {
+    "n": 3,
+    "ep": 7,
+    "anno": "2025",
+    "trama": "Daryl Dixon e Carol Peletier continuano il loro viaggio per tornare in qualche modo a casa e dalle persone che amano. Mentre lottano per ritrovare la strada, il sentiero li allontana, conducendoli attraverso terre lontane e sconosciute, con condizioni in continuo cambiamento, mentre assistono ai vari effetti dell'apocalisse dei Walker."
+   },
+   {
+    "n": 4,
+    "ep": 1,
+    "anno": "2027",
+    "trama": ""
+   }
+  ],
+  "cast": [
+   {
+    "nome": "Norman Reedus",
+    "foto": "https://image.tmdb.org/t/p/w185/ozHPdO5jAt7ozzdZUgyRAMNPSDW.jpg",
+    "ep": 20
+   },
+   {
+    "nome": "Melissa McBride",
+    "foto": "https://image.tmdb.org/t/p/w185/2omPfeMdnicJqqvgKAU2iqVyD4Z.jpg",
+    "ep": 15
+   },
+   {
+    "nome": "Romain Levi",
+    "foto": "https://image.tmdb.org/t/p/w185/sdnSVPeNdWR7Vz9I1KYLYTQatLI.jpg",
+    "ep": 13
+   },
+   {
+    "nome": "Clémence Poésy",
+    "foto": "https://image.tmdb.org/t/p/w185/slWxRBAGLGmk4c2lLKYH7EfSXZ2.jpg",
+    "ep": 12
+   },
+   {
+    "nome": "Louis Puech Scigliuzzi",
+    "foto": "https://image.tmdb.org/t/p/w185/l3XsWLl4hldxaPG6lUx4OPEYj6N.jpg",
+    "ep": 12
+   },
+   {
+    "nome": "Laïka Blanc-Francard",
+    "foto": "https://image.tmdb.org/t/p/w185/yUNyQ8iCZ1R8lofDNXqFg7VXe1M.jpg",
+    "ep": 12
+   },
+   {
+    "nome": "Anne Charrier",
+    "foto": "https://image.tmdb.org/t/p/w185/v0P7dbS5q1lQDLkMHrE7WwTQnEm.jpg",
+    "ep": 12
+   },
+   {
+    "nome": "Ériq Ebouaney",
+    "foto": "https://image.tmdb.org/t/p/w185/7x8P4IL9DnVlsAB5KFmMB9gfzLX.jpg",
+    "ep": 9
+   },
+   {
+    "nome": "Eduardo Noriega",
+    "foto": "https://image.tmdb.org/t/p/w185/wL2pCdw5lNsDrWRor3rxwLaSTQK.jpg",
+    "ep": 7
+   },
+   {
+    "nome": "Óscar Jaenada",
+    "foto": "https://image.tmdb.org/t/p/w185/qwphNLIwMyQW2ZLA0g0l1zFiB3w.jpg",
+    "ep": 7
+   }
+  ],
+  "creatori_foto": [
+   {
+    "nome": "David Zabel",
+    "foto": "https://image.tmdb.org/t/p/w185/6cNrETHijbFi7rm15dJUAxwAjKp.jpg"
+   }
+  ],
+  "img": {
+   "poster": true,
+   "backdrop": true,
+   "s1": true,
+   "s2": true,
+   "s3": true,
+   "s4": true
+  }
+ },
+ "the_walking_dead_the_ones_who_live": {
+  "tmdb": 206586,
+  "titolo": "The Walking Dead: The Ones Who Live",
+  "status": "Ended",
+  "anno": "2024",
+  "fine": "2024",
+  "runtime": [],
+  "trama": "La storia d'amore di Rick Grimes e Michonne è alterata da un mondo cambiato. Tenuti lontani dalla distanza. Da un potere inarrestabile. Riusciranno a trovarsi e a ritrovare chi erano in una situazione mai sperimentata prima?",
+  "generi_it": [
+   "Sci-Fi & Fantasy",
+   "Dramma"
+  ],
+  "generi_en": [
+   "Sci-Fi & Fantasy",
+   "Drama"
+  ],
+  "creatori": [
+   "Andrew Lincoln",
+   "Scott M. Gimple",
+   "Danai Gurira"
+  ],
+  "rete": [
+   "AMC"
+  ],
+  "stagioni": [
+   {
+    "n": 1,
+    "ep": 6,
+    "anno": "2024",
+    "trama": ""
+   }
+  ],
+  "cast": [
+   {
+    "nome": "Andrew Lincoln",
+    "foto": "https://image.tmdb.org/t/p/w185/gR4RzQTDsMfVv8oEh2VRbO8LkFz.jpg",
+    "ep": 6
+   },
+   {
+    "nome": "Danai Gurira",
+    "foto": "https://image.tmdb.org/t/p/w185/z7H7QeQvr24vskGlANQhG43vozQ.jpg",
+    "ep": 6
+   },
+   {
+    "nome": "Pollyanna McIntosh",
+    "foto": "https://image.tmdb.org/t/p/w185/c2YsFhPEEXEgqMTgASdvVoOkbnH.jpg",
+    "ep": 6
+   },
+   {
+    "nome": "Terry O'Quinn",
+    "foto": "https://image.tmdb.org/t/p/w185/kSweOGPprLe1vDvu38wJQaWIih7.jpg",
+    "ep": 3
+   },
+   {
+    "nome": "Lesley-Ann Brandt",
+    "foto": "https://image.tmdb.org/t/p/w185/fW2ITcpENpNnHf4wuNltf3PSQTk.jpg",
+    "ep": 3
+   },
+   {
+    "nome": "Robert O'Hara",
+    "foto": "https://image.tmdb.org/t/p/w185/DcMflqGx83PyMqv4Yrp4Io8EiY.jpg",
+    "ep": 2
+   },
+   {
+    "nome": "Craig Tate",
+    "foto": "https://image.tmdb.org/t/p/w185/509fvrZgzAcXrJ3zKSIvwb7J3Ck.jpg",
+    "ep": 1
+   },
+   {
+    "nome": "Frankie Quiñones",
+    "foto": "https://image.tmdb.org/t/p/w185/lQIySV819G5jocadtAThVvKuYcS.jpg",
+    "ep": 1
+   },
+   {
+    "nome": "Alexis Rae Forlenza",
+    "foto": "https://image.tmdb.org/t/p/w185/lcLnNqlRbBLHPdfkHiVwivuyJnK.jpg",
+    "ep": 1
+   },
+   {
+    "nome": "Karma Jenkins",
+    "foto": "https://image.tmdb.org/t/p/w185/71u3Ipx0czhNWgXfxUcSsQ1PMYM.jpg",
+    "ep": 1
+   }
+  ],
+  "creatori_foto": [
+   {
+    "nome": "Andrew Lincoln",
+    "foto": "https://image.tmdb.org/t/p/w185/gR4RzQTDsMfVv8oEh2VRbO8LkFz.jpg"
+   },
+   {
+    "nome": "Scott M. Gimple",
+    "foto": "https://image.tmdb.org/t/p/w185/3i8X7w3B38ZM1xqrFwjV7sIUkr3.jpg"
+   },
+   {
+    "nome": "Danai Gurira",
+    "foto": "https://image.tmdb.org/t/p/w185/z7H7QeQvr24vskGlANQhG43vozQ.jpg"
+   }
+  ],
+  "img": {
+   "poster": true,
+   "backdrop": true,
+   "s1": true
+  }
+ },
+ "vikings_valhalla": {
+  "tmdb": 116135,
+  "titolo": "Vikings: Valhalla",
+  "status": "Ended",
+  "anno": "2022",
+  "fine": "2024",
+  "runtime": [],
+  "trama": "La storia delle avventure leggendarie di alcuni dei più famosi vichinghi mai vissuti: Leif Eriksson, Freydis Eriksdotter, Harald Hardrada e il re normanno Guglielmo il Conquistatore. Questi uomini e donne si faranno strada mentre combattono per la sopravvivenza in un mondo in continua evoluzione.",
+  "generi_it": [
+   "Action & Adventure",
+   "Dramma",
+   "War & Politics"
+  ],
+  "generi_en": [
+   "Action & Adventure",
+   "Drama",
+   "War & Politics"
+  ],
+  "creatori": [
+   "Jeb Stuart"
+  ],
+  "rete": [
+   "Netflix"
+  ],
+  "stagioni": [
+   {
+    "n": 1,
+    "ep": 8,
+    "anno": "2022",
+    "trama": "In questo sequel ambientato cento anni dopo \"Vikings\", una nuova generazione di eroi leggendari sorge per realizzare il proprio destino ed entrare nella storia."
+   },
+   {
+    "n": 2,
+    "ep": 8,
+    "anno": "2023",
+    "trama": "Nemici vecchi e nuovi attendono Freydis, Leif e Harald mentre viaggiano ai quattro angoli della Terra alla ricerca di potere e nuovi mondi da conquistare."
+   },
+   {
+    "n": 3,
+    "ep": 8,
+    "anno": "2024",
+    "trama": "Sono trascorsi sette anni. Mentre Harald aspira a diventare il re di Norvegia, Leif cerca la Terra Dorata e Freydis desidera che il suo popolo abbia una vita felice."
+   }
+  ],
+  "cast": [
+   {
+    "nome": "Sam Corlett",
+    "foto": "https://image.tmdb.org/t/p/w185/iry758fjuYiKYd9JnweSt6Semy9.jpg",
+    "ep": 24
+   },
+   {
+    "nome": "Frida Gustavsson",
+    "foto": "https://image.tmdb.org/t/p/w185/jtD5lJSSAc61AWCNKGlQmlyYNWv.jpg",
+    "ep": 24
+   },
+   {
+    "nome": "Leo Suter",
+    "foto": "https://image.tmdb.org/t/p/w185/vRFLpAz9k01M4TwEvgXao8AkXFf.jpg",
+    "ep": 24
+   },
+   {
+    "nome": "Laura Berlin",
+    "foto": "https://image.tmdb.org/t/p/w185/2aOv5SH684DVJy2wGuLNdIhwBWE.jpg",
+    "ep": 24
+   },
+   {
+    "nome": "David Oakes",
+    "foto": "https://image.tmdb.org/t/p/w185/saVTH2rw5SVQYQT1HJQ9OGtdtMb.jpg",
+    "ep": 24
+   },
+   {
+    "nome": "Bradley Freegard",
+    "foto": "https://image.tmdb.org/t/p/w185/uJdQn4Pt0K9aY5OLa2v5f9yXHJc.jpg",
+    "ep": 18
+   },
+   {
+    "nome": "Christopher Rygh",
+    "foto": "https://image.tmdb.org/t/p/w185/7C5hD1X5WsRCVEOBNxzXGe3FOaw.jpg",
+    "ep": 18
+   },
+   {
+    "nome": "Jóhannes Haukur Jóhannesson",
+    "foto": "https://image.tmdb.org/t/p/w185/oqZftP0WS1rD5NFpR7vLp6JU52I.jpg",
+    "ep": 16
+   },
+   {
+    "nome": "Aoibhinn McGinnity",
+    "foto": "https://image.tmdb.org/t/p/w185/7VX0zfRjFekjetoZzfuF1JqE3j2.jpg",
+    "ep": 13
+   },
+   {
+    "nome": "Taylor James",
+    "foto": "https://image.tmdb.org/t/p/w185/sMMCf0O7GcbJZoxmyWAbU6CsN6B.jpg",
+    "ep": 12
+   }
+  ],
+  "creatori_foto": [
+   {
+    "nome": "Jeb Stuart",
+    "foto": "https://image.tmdb.org/t/p/w185/jkgR3SsYptOFzUlyzsu9Q3XBl0V.jpg"
+   }
+  ],
+  "img": {
+   "poster": true,
+   "backdrop": true,
+   "s1": true,
+   "s2": true,
+   "s3": true
+  }
+ }
+}
