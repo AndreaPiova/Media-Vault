@@ -14,7 +14,7 @@ jobs:
       - run: python scripts/anime-titles.py
       - run: |
           git config user.name "mediavault-bot"; git config user.email "bot@users.noreply.github.com"
-          git add data/anime-titles.json
+          git add data/anime-season-titles.json
           git commit -m "credit diag" || echo nothing
           git pull --rebase -X theirs || true
           git push
