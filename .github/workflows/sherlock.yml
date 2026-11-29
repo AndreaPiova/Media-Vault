@@ -1,0 +1,20 @@
+name: Sherlock special
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install requests pillow
+      - run: python scripts/sherlock.py
+      - run: |
+          git config user.name "mediavault-bot"; git config user.email "bot@users.noreply.github.com"
+          git add covers/serie-tv
+          git commit -m "Spin-off serie: dati e immagini" || echo nothing
+          git pull --rebase -X theirs || true
+          git push
