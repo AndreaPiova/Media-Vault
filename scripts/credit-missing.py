@@ -1,0 +1,101 @@
+import json, os, re, time, unicodedata, requests
+U=os.environ["SB_URL"]; K=os.environ["SB_PUBKEY"]; V=os.environ["SB_VAULT_KEY"]
+H={"apikey":K,"Authorization":"Bearer "+K,"x-vault-key":V,"Content-Type":"application/json"}
+TK="2dca580c2a14b55200e784d157207b4d"
+UA={"User-Agent":"MediaVaultBot/1.0 (personal media tracker)"}
+inp=json.load(open("scripts/credit-missing-input.json",encoding="utf-8"))
+def nn(x): return re.sub(r"[^a-z0-9 ]"," ",unicodedata.normalize("NFKD",str(x)).encode("ascii","ignore").decode().lower()).split()
+def norm(x): return " ".join(nn(x))
+def tok(x): return " ".join(sorted(nn(x)))
+def J(url,**kw):
+    for t in range(3):
+        try:
+            r=requests.get(url,headers=UA,timeout=30,**kw)
+            if r.status_code==429: time.sleep(20); continue
+            return r.json() if r.ok else None
+        except Exception: time.sleep(3)
+    return None
+def tmdb_person(n):
+    j=J("https://api.themoviedb.org/3/search/person",params={"api_key":TK,"query":n,"language":"en-US"})
+    ex=[x for x in (j or {}).get("results",[]) if norm(x["name"])==norm(n) and x.get("profile_path")]
+    if not ex: return None
+    pref={"Directing":3,"Writing":3,"Creator":3,"Production":2,"Acting":1}
+    ex.sort(key=lambda x:(-pref.get(x["known_for_department"],0),-x.get("popularity",0)))
+    p=ex[0]; return {"url":"https://image.tmdb.org/t/p/w185"+p["profile_path"],"src":"tmdb","note":"%s pop %d (%d omonimi)"%(p["known_for_department"],p.get("popularity",0),len(ex)),"weak":pref.get(p["known_for_department"],0)<2}
+def ani_staff(n):
+    q="query($s:String){Page(perPage:8){staff(search:$s){id name{full alternative} image{large} favourites}}}"
+    for t in range(3):
+        try:
+            r=requests.post("https://graphql.anilist.co",json={"query":q,"variables":{"s":n}},headers=UA,timeout=30)
+            if r.status_code==429: time.sleep(65); continue
+            if not r.ok: return None
+            L=[x for x in r.json()["data"]["Page"]["staff"] if any(norm(y)==norm(n) or tok(y)==tok(n) for y in [x["name"]["full"]]+(x["name"]["alternative"] or [])) and x.get("image") and x["image"].get("large") and "default" not in x["image"]["large"]]
+            if not L: return None
+            L.sort(key=lambda x:-(x["favourites"] or 0)); return {"url":L[0]["image"]["large"],"src":"anilist","note":"fav %s (%d omonimi)"%(L[0]["favourites"],len(L)),"weak":False}
+        except Exception: time.sleep(3)
+    return None
+def jikan_person(n):
+    time.sleep(1.1)
+    j=J("https://api.jikan.moe/v4/people",params={"q":n,"limit":8})
+    for x in (j or {}).get("data",[]):
+        names=[x.get("name","")]+[y for y in (x.get("alternate_names") or [])]
+        if any(tok(y)==tok(n) for y in names) and x.get("images",{}).get("jpg",{}).get("image_url") and "questionmark" not in x["images"]["jpg"]["image_url"]:
+            return {"url":x["images"]["jpg"]["image_url"],"src":"jikan","note":"MAL people","weak":True}
+    return None
+def wiki(n,rx,lang="en",extra=(),core=False):
+    qs=[n]+list(extra)
+    for q in qs:
+        j=J("https://%s.wikipedia.org/w/api.php"%lang,params={"action":"query","format":"json","generator":"search","gsrsearch":q,"gsrlimit":4,"prop":"pageimages|description","piprop":"thumbnail","pithumbsize":300,"redirects":1})
+        pages=sorted(((j or {}).get("query",{}).get("pages",{}) or {}).values(),key=lambda p:p.get("index",9))
+        for p in pages:
+            t=p.get("title","")
+            okname = (norm(re.sub(r"\(.*?\)","",t))==norm(n)) or tok(re.sub(r"\(.*?\)","",t))==tok(n) or (core and norm(n).replace(" ","") in norm(t).replace(" ",""))
+            if okname and p.get("thumbnail") and re.search(rx,(p.get("description") or "")+" "+t,re.I):
+                return {"url":p["thumbnail"]["source"],"src":"wiki-"+lang,"note":t+" | "+(p.get("description") or ""),"weak":False}
+        time.sleep(0.4)
+    return None
+def tmdb_company(n):
+    j=J("https://api.themoviedb.org/3/search/company",params={"api_key":TK,"query":n})
+    for x in (j or {}).get("results",[]):
+        if norm(x["name"])==norm(n) and x.get("logo_path"): return {"url":"https://image.tmdb.org/t/p/w185"+x["logo_path"],"src":"tmdb-company","note":x["name"],"weak":True}
+    return None
+PERS=r"director|producer|writer|screenwriter|creator|filmmaker|author|showrunner|manga|novelist|artist|illustrator|mangaka|cartoonist|composer"
+def camel(n): return re.sub(r"(?<=[a-z])(?=[A-Z])"," ",n)
+def resolve(n,k):
+    if k=="tmdb":
+        return tmdb_person(n) or wiki(n,PERS) or jikan_person(n)
+    if k=="staff":
+        return ani_staff(n) or tmdb_person(n) or jikan_person(n) or wiki(n,PERS+"|company|publisher|video game|studio|group") or wiki(n,PERS+"|company|group",lang="ja")
+    if k=="studio":
+        return wiki(n,r"animation|anime|studio|company",extra=(n+" (company)",n+" anime studio",camel(n)+" anime"),core=True) or wiki(camel(n),r"animation|anime|studio|company",extra=(camel(n)+" anime studio",),core=True) or tmdb_company(n)
+    if k=="publisher":
+        base=re.sub(r"\(.*?\)","",n).strip()
+        return wiki(base if "Panini" not in n else "Planet Manga",r"publish|comics|manga|editore|fumett|casa editrice",lang="it",extra=(base,"Planet Manga" if "Panini" in n else base)) or wiki(base,r"publish|comics|manga",extra=(base+" (publisher)",)) or tmdb_company(base)
+    return None
+res={}; 
+for i,(n,d) in enumerate(inp.items()):
+    try: r=resolve(n,d["kind"])
+    except Exception as e: r=None
+    res[n]=r; print("%2d %-38s %s"%(i,n,("OK "+r["src"]+" "+r["note"][:50]) if r else "--"),flush=True)
+    time.sleep(0.3)
+# merge su Supabase
+g=requests.get(U+"/rest/v1/kv?key=eq.mv_credit_photos&select=value",headers=H,timeout=40).json()
+cur=g[0]["value"] if g else {"series":{},"anime":{},"manga":{},"films":{}}
+ga=requests.get(U+"/rest/v1/kv?key=eq.mv_credit_audit&select=value",headers=H,timeout=40).json()
+aud=ga[0]["value"] if ga else {"audit":{}}
+found=0; miss=[]
+for n,d in inp.items():
+    r=res.get(n)
+    if r and r.get("url"):
+        found+=1
+        for c,i in d["targets"]: cur.setdefault(c,{}).setdefault(i,{})[n]=r["url"]
+        aud.setdefault("audit",{})[d["kind"]+"|"+n]={"src":r["src"],"note":r["note"],"weak":r["weak"],"n":len(d["targets"])}
+    else: miss.append(d["kind"]+"|"+n)
+ts=int(time.time()*1000)
+cur["ts"]=ts; cur["missing"]=miss; aud["ts"]=ts
+P={**H,"Prefer":"return=minimal,resolution=merge-duplicates"}
+w1=requests.post(U+"/rest/v1/kv?on_conflict=key",headers=P,json={"key":"mv_credit_photos","value":cur},timeout=60)
+w2=requests.post(U+"/rest/v1/kv?on_conflict=key",headers=P,json={"key":"mv_credit_audit","value":aud},timeout=60)
+rep={"trovate":found,"mancanti":miss,"http":[w1.status_code,w2.status_code],"weak":[n for n,r in res.items() if r and r["weak"]]}
+os.makedirs("data",exist_ok=True); json.dump({"report":rep,"res":res},open("data/credit-missing-report.json","w"),ensure_ascii=False,indent=1)
+print(json.dumps(rep,ensure_ascii=False))
