@@ -22,13 +22,19 @@ def tmdb_person(n):
     pref={"Directing":3,"Writing":3,"Creator":3,"Production":2,"Acting":1}
     ex.sort(key=lambda x:(-pref.get(x["known_for_department"],0),-x.get("popularity",0)))
     p=ex[0]; return {"url":"https://image.tmdb.org/t/p/w185"+p["profile_path"],"src":"tmdb","note":"%s pop %d (%d omonimi)"%(p["known_for_department"],p.get("popularity",0),len(ex)),"weak":pref.get(p["known_for_department"],0)<2}
+ANI_OFF=[0]
 def ani_staff(n):
+    if ANI_OFF[0]>=2: return None
     q="query($s:String){Page(perPage:8){staff(search:$s){id name{full alternative} image{large} favourites}}}"
-    for t in range(3):
+    for t in range(2):
         try:
             r=requests.post("https://graphql.anilist.co",json={"query":q,"variables":{"s":n}},headers=UA,timeout=30)
-            if r.status_code==429: time.sleep(65); continue
+            if r.status_code==429:
+                ANI_OFF[0]+=1
+                if ANI_OFF[0]>=2: return None
+                time.sleep(30); continue
             if not r.ok: return None
+            ANI_OFF[0]=0
             L=[x for x in r.json()["data"]["Page"]["staff"] if any(norm(y)==norm(n) or tok(y)==tok(n) for y in [x["name"]["full"]]+(x["name"]["alternative"] or [])) and x.get("image") and x["image"].get("large") and "default" not in x["image"]["large"]]
             if not L: return None
             L.sort(key=lambda x:-(x["favourites"] or 0)); return {"url":L[0]["image"]["large"],"src":"anilist","note":"fav %s (%d omonimi)"%(L[0]["favourites"],len(L)),"weak":False}
@@ -72,8 +78,9 @@ def resolve(n,k):
         base=re.sub(r"\(.*?\)","",n).strip()
         return wiki(base if "Panini" not in n else "Planet Manga",r"publish|comics|manga|editore|fumett|casa editrice",lang="it",extra=(base,"Planet Manga" if "Panini" in n else base)) or wiki(base,r"publish|comics|manga",extra=(base+" (publisher)",)) or tmdb_company(base)
     return None
-res={}; 
+res={}; T0=time.time()
 for i,(n,d) in enumerate(inp.items()):
+    if time.time()-T0>1500: print("tempo esaurito, salto il resto",flush=True); break
     try: r=resolve(n,d["kind"])
     except Exception as e: r=None
     res[n]=r; print("%2d %-38s %s"%(i,n,("OK "+r["src"]+" "+r["note"][:50]) if r else "--"),flush=True)
