@@ -1,6 +1,12 @@
 {
  "report": {
-  "trovate": 0,
+  "dbg": {
+   "ani_Eiichiro Oda": "{\"data\":{\"Page\":{\"staff\":[]}}}",
+   "ani_Yusei Matsui": "{\"data\":{\"Page\":{\"staff\":[]}}}",
+   "ani_Yasuki Tanaka": "{\"data\":{\"Page\":{\"staff\":[{\"id\":97521,\"name\":{\"full\":\"Yasuki Tanaka\",\"alternative\":[\"\\ud0c0\\ub098\\uce74 \\uc57c\\uc2a4\\ud0a4\"]},\"image\":{\"large\":\"https:\\/\\/s4.anilist.co\\/file\\/anilistcdn\\/staff\\/large\\",
+   "ani_Shogo Kinugasa": "{\"data\":{\"Page\":{\"staff\":[]}}}"
+  },
+  "trovate": 4,
   "mancanti": [
    "tmdb|Michael J. Leeson",
    "tmdb|Brian Yorkey",
@@ -28,8 +34,6 @@
    "staff|Yuji Kaku",
    "staff|Chugong",
    "staff|Yusuke Nomura",
-   "studio|Eightbit",
-   "staff|Kohei Horikoshi",
    "staff|Bandai Namco",
    "staff|Toru Naomura",
    "staff|Yokkaichi",
@@ -55,7 +59,6 @@
    "studio|CygamesPictures",
    "studio|Samsara Studio",
    "publisher|Panini Comics (Planet Manga)",
-   "publisher|Star Comics",
    "staff|Hajime Inoryu",
    "staff|Ryosuke Takeuchi",
    "staff|Hao Fan",
@@ -64,7 +67,6 @@
    "staff|Hu-Sang Jo",
    "staff|Cho-seonsaengnim",
    "staff|Kkulzzak",
-   "staff|Han Jung Hoon",
    "staff|Bak Jong Hee",
    "staff|Sing Shong",
    "staff|YC",
@@ -80,7 +82,9 @@
    200,
    200
   ],
-  "weak": []
+  "weak": [
+   "Han Jung Hoon"
+  ]
  },
  "res": {
   "Michael J. Leeson": null,
@@ -97,6 +101,84 @@
   "Andrew Zinnes": null,
   "François Uzan": null,
   "Stephen Butchard": null,
-  "Travis Fickett": null
+  "Travis Fickett": null,
+  "Iván Escobar": null,
+  "Laurie Nunn": null,
+  "Arunabh Kumar": null,
+  "Shreyansh Pandey": null,
+  "Eiichiro Oda": null,
+  "Yusei Matsui": null,
+  "Yasuki Tanaka": null,
+  "Shogo Kinugasa": null,
+  "Yuji Kaku": null,
+  "Chugong": null,
+  "Yusuke Nomura": null,
+  "Eightbit": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/8bit_studio_logo_new.png/330px-8bit_studio_logo_new.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "src": "wiki-en",
+   "note": "Eight Bit (studio) | Japanese animation studio",
+   "weak": false
+  },
+  "Kohei Horikoshi": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/K%C5%8Dhei_Horikoshi_sign.svg/330px-K%C5%8Dhei_Horikoshi_sign.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "src": "wiki-en",
+   "note": "Kōhei Horikoshi | Japanese manga artist primarily known for his work My Hero Academia",
+   "weak": false
+  },
+  "Bandai Namco": null,
+  "Toru Naomura": null,
+  "Yokkaichi": null,
+  "Yusuke Kishi": null,
+  "Yugo Kobayashi": null,
+  "Kazue Kato": null,
+  "Atsushi Ohkubo": null,
+  "Daisuke Aizawa": null,
+  "Magica Quartet": null,
+  "Sousuke Toka": null,
+  "Shuichi Aso": null,
+  "Chuya Koyama": null,
+  "Kana Akatsuki": null,
+  "Usonan": null,
+  "Flint Sugar": null,
+  "B.CMAY PICTURES": null,
+  "Yuuki Kawamata": null,
+  "Hirotsugu Katou": null,
+  "Yuuta Hiraoka": null,
+  "Takeshi Katsurada": null,
+  "Shuu": null,
+  "Aneko Yusagi": null,
+  "CygamesPictures": null,
+  "Samsara Studio": null,
+  "Panini Comics (Planet Manga)": null,
+  "Star Comics": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Star_Comics_logo.png/330px-Star_Comics_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "src": "wiki-en",
+   "note": "Star Comics | Marvel Comics imprint",
+   "weak": false
+  },
+  "Hajime Inoryu": null,
+  "Ryosuke Takeuchi": null,
+  "Hao Fan": null,
+  "Wei CC": null,
+  "Jian Shen Wu Di": null,
+  "Hu-Sang Jo": null,
+  "Cho-seonsaengnim": null,
+  "Kkulzzak": null,
+  "Han Jung Hoon": {
+   "url": "https://image.tmdb.org/t/p/w185/Vd0hasr016rN8VwRoZbEfmCoGR.jpg",
+   "src": "tmdb",
+   "note": "Acting pop 0 (1 omonimi)",
+   "weak": true
+  },
+  "Bak Jong Hee": null,
+  "Sing Shong": null,
+  "YC": null,
+  "Rakyeon": null,
+  "Jin-Jun Park": null,
+  "Gu Zhen Ren": null,
+  "Li Mai Zi": null,
+  "Jon Weinbach": null,
+  "Eric Bress": null,
+  "J. Mackye Gruber": null
  }
 }
