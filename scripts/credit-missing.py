@@ -79,9 +79,40 @@ def tmdb_company(n):
     for x in (j or {}).get("results",[]):
         if norm(x["name"])==norm(n) and x.get("logo_path"): return {"url":"https://image.tmdb.org/t/p/w185"+x["logo_path"],"src":"tmdb-company","note":x["name"],"weak":True}
     return None
+
+def wd(n,rx,prop,langs=("en","it","ja","ko","zh")):
+    for lg in langs:
+        j=J("https://www.wikidata.org/w/api.php",params={"action":"wbsearchentities","format":"json","search":n,"language":lg,"limit":5,"uselang":lg})
+        for e in (j or {}).get("search",[]):
+            lab=[e.get("label",""),*[a for a in e.get("aliases",[]) if isinstance(a,str)]] if False else [e.get("label","")]+([e["match"]["text"]] if e.get("match") else [])
+            if not any(fz(y)==fz(n) for y in lab): continue
+            if not re.search(rx,(e.get("description") or ""),re.I): continue
+            g=J("https://www.wikidata.org/w/api.php",params={"action":"wbgetentities","format":"json","ids":e["id"],"props":"claims"})
+            try: f=g["entities"][e["id"]]["claims"][prop][0]["mainsnak"]["datavalue"]["value"]
+            except Exception: continue
+            from urllib.parse import quote
+            return {"url":"https://commons.wikimedia.org/wiki/Special:FilePath/"+quote(f.replace(" ","_"))+"?width=300","src":"wikidata","note":e["id"]+" "+(e.get("description") or ""),"weak":False}
+        time.sleep(0.3)
+    return None
+def commons_logo(n):
+    j=J("https://commons.wikimedia.org/w/api.php",params={"action":"query","format":"json","generator":"search","gsrnamespace":6,"gsrsearch":n+" logo","gsrlimit":5,"prop":"imageinfo","iiprop":"url","iiurlwidth":300})
+    for p in sorted(((j or {}).get("query",{}).get("pages",{}) or {}).values(),key=lambda p:p.get("index",9)):
+        t=p.get("title","")
+        if "logo" in t.lower() and all(w in norm(t) for w in nn(camel(n))[:2]) and p.get("imageinfo"):
+            return {"url":p["imageinfo"][0].get("thumburl") or p["imageinfo"][0]["url"],"src":"commons","note":t,"weak":True}
+    return None
 PERS=r"director|producer|writer|screenwriter|creator|filmmaker|author|showrunner|manga|novelist|artist|illustrator|mangaka|cartoonist|composer"
 def camel(n): return re.sub(r"(?<=[a-z])(?=[A-Z])"," ",n)
 def resolve(n,k):
+    r=resolve0(n,k)
+    if r: return r
+    if k in("tmdb","staff"): return wd(n,r"director|writer|producer|screenwriter|creator|author|manga|artist|novelist|illustrator|cartoonist|filmmaker|television","P18")
+    if k=="studio": return wd(n,r"studio|animation|company|anime","P154") or commons_logo(n) or commons_logo(camel(n))
+    if k=="publisher":
+        b="Planet Manga" if "Panini" in n else n
+        return wd(b,r"publish|comics|manga|editor|imprint|company","P154") or commons_logo(b)
+    return None
+def resolve0(n,k):
     if k=="tmdb":
         tp=tmdb_person(n)
         if tp and not tp["weak"]: return tp
