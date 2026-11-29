@@ -1,0 +1,169 @@
+{
+ "nomi": {
+  "s49": {
+   "titolo": "Manhunt",
+   "nomi": [
+    "Unabomber",
+    "Deadly Games"
+   ],
+   "ep_tmdb": [
+    8,
+    10
+   ],
+   "ep_file": [
+    8,
+    10
+   ]
+  },
+  "s55": {
+   "titolo": "Westworld",
+   "nomi": [
+    "Il labirinto",
+    "La porta",
+    "Il nuovo mondo",
+    "La scelta"
+   ],
+   "ep_tmdb": [
+    10,
+    10,
+    8,
+    8
+   ],
+   "ep_file": [
+    10,
+    10,
+    8,
+    8
+   ]
+  },
+  "s59": {
+   "titolo": "Doctor Who",
+   "nomi": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "Doctor Who Flux (Stagione 13)"
+   ],
+   "ep_tmdb": [
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    12,
+    12,
+    12,
+    10,
+    10,
+    6
+   ],
+   "ep_file": [
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    12,
+    12,
+    12,
+    10,
+    10,
+    6
+   ]
+  },
+  "s93": {
+   "titolo": "24",
+   "nomi": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "Stagione 9: 24 - Live Another Day"
+   ],
+   "ep_tmdb": [
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    12
+   ],
+   "ep_file": [
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    12
+   ]
+  },
+  "s107": {
+   "titolo": "Avatar: The Last Airbender",
+   "nomi": [
+    "Stagione 1 - Libro primo: Acqua",
+    "Stagione 2 - Libro secondo: Terra",
+    "Stagione 3 - Libro terzo: Fuoco"
+   ],
+   "ep_tmdb": [
+    20,
+    20,
+    21
+   ],
+   "ep_file": [
+    20,
+    20,
+    21
+   ]
+  },
+  "s114": {
+   "titolo": "Twin Peaks",
+   "nomi": [
+    "",
+    "",
+    "Stagione 3: Il ritorno"
+   ],
+   "ep_tmdb": [
+    8,
+    22,
+    18
+   ],
+   "ep_file": [
+    8,
+    22,
+    18
+   ]
+  }
+ },
+ "scartate": {
+  "s7": "stagioni diverse tmdb 3 / file 5",
+  "s22": "stagioni diverse tmdb 4 / file 5",
+  "s37": "stagioni diverse tmdb 5 / file 4",
+  "s54": "stagioni diverse tmdb 5 / file 4",
+  "s63": "stagioni diverse tmdb 3 / file 2",
+  "s77": "stagioni diverse tmdb 3 / file 2",
+  "s88": "stagioni diverse tmdb 3 / file 4"
+ }
+}
