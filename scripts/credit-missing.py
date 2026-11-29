@@ -23,6 +23,7 @@ def tmdb_person(n):
     ex.sort(key=lambda x:(-pref.get(x["known_for_department"],0),-x.get("popularity",0)))
     p=ex[0]; return {"url":"https://image.tmdb.org/t/p/w185"+p["profile_path"],"src":"tmdb","note":"%s pop %d (%d omonimi)"%(p["known_for_department"],p.get("popularity",0),len(ex)),"weak":pref.get(p["known_for_department"],0)<2}
 ANI_OFF=[0]
+DBG={}
 def ani_staff(n):
     if ANI_OFF[0]>=2: return None
     q="query($s:String){Page(perPage:8){staff(search:$s){id name{full alternative} image{large} favourites}}}"
@@ -33,6 +34,7 @@ def ani_staff(n):
                 ANI_OFF[0]+=1
                 if ANI_OFF[0]>=2: return None
                 time.sleep(30); continue
+            DBG.setdefault("ani_"+n,r.text[:200])
             if not r.ok: return None
             ANI_OFF[0]=0
             L=[x for x in r.json()["data"]["Page"]["staff"] if any(norm(y)==norm(n) or tok(y)==tok(n) for y in [x["name"]["full"]]+(x["name"]["alternative"] or [])) and x.get("image") and x["image"].get("large") and "default" not in x["image"]["large"]]
@@ -40,7 +42,11 @@ def ani_staff(n):
             L.sort(key=lambda x:-(x["favourites"] or 0)); return {"url":L[0]["image"]["large"],"src":"anilist","note":"fav %s (%d omonimi)"%(L[0]["favourites"],len(L)),"weak":False}
         except Exception: time.sleep(3)
     return None
+JK_OFF=[0]
 def jikan_person(n):
+    if JK_OFF[0]: return None
+    try: requests.get("https://api.jikan.moe/v4/people?q=x&limit=1",headers=UA,timeout=6)
+    except Exception: JK_OFF[0]=1; return None
     time.sleep(1.1)
     j=J("https://api.jikan.moe/v4/people",params={"q":n,"limit":8})
     for x in (j or {}).get("data",[]):
@@ -56,8 +62,9 @@ def wiki(n,rx,lang="en",extra=(),core=False):
         for p in pages:
             t=p.get("title","")
             okname = (norm(re.sub(r"\(.*?\)","",t))==norm(n)) or tok(re.sub(r"\(.*?\)","",t))==tok(n) or (core and norm(n).replace(" ","") in norm(t).replace(" ",""))
-            if okname and p.get("thumbnail") and re.search(rx,(p.get("description") or "")+" "+t,re.I):
-                return {"url":p["thumbnail"]["source"],"src":"wiki-"+lang,"note":t+" | "+(p.get("description") or ""),"weak":False}
+            d=p.get("description") or ""
+            if okname and p.get("thumbnail") and (re.search(rx,d+" "+t,re.I) or not d):
+                return {"url":p["thumbnail"]["source"],"src":"wiki-"+lang,"note":t+" | "+(d or "senza descrizione"),"weak":not d}
         time.sleep(0.4)
     return None
 def tmdb_company(n):
@@ -103,6 +110,6 @@ cur["ts"]=ts; cur["missing"]=miss; aud["ts"]=ts
 P={**H,"Prefer":"return=minimal,resolution=merge-duplicates"}
 w1=requests.post(U+"/rest/v1/kv?on_conflict=key",headers=P,json={"key":"mv_credit_photos","value":cur},timeout=60)
 w2=requests.post(U+"/rest/v1/kv?on_conflict=key",headers=P,json={"key":"mv_credit_audit","value":aud},timeout=60)
-rep={"trovate":found,"mancanti":miss,"http":[w1.status_code,w2.status_code],"weak":[n for n,r in res.items() if r and r["weak"]]}
+rep={"dbg":dict(list(DBG.items())[:4]),"trovate":found,"mancanti":miss,"http":[w1.status_code,w2.status_code],"weak":[n for n,r in res.items() if r and r["weak"]]}
 os.makedirs("data",exist_ok=True); json.dump({"report":rep,"res":res},open("data/credit-missing-report.json","w"),ensure_ascii=False,indent=1)
 print(json.dumps(rep,ensure_ascii=False))
