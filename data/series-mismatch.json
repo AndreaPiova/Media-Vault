@@ -1,0 +1,287 @@
+{
+ "s7": {
+  "titolo": "La Casa di Carta",
+  "file": [
+   9,
+   6,
+   8,
+   8,
+   10
+  ],
+  "tmdb": [
+   {
+    "n": 0,
+    "it": "Speciali",
+    "en": "Specials",
+    "ep": 22,
+    "anno": "2017"
+   },
+   {
+    "n": 1,
+    "it": "Stagione 1",
+    "en": "Season 1",
+    "ep": 15,
+    "anno": "2017"
+   },
+   {
+    "n": 2,
+    "it": "Stagione 2",
+    "en": "Season 2",
+    "ep": 16,
+    "anno": "2019"
+   },
+   {
+    "n": 3,
+    "it": "Stagione 3",
+    "en": "Season 3",
+    "ep": 10,
+    "anno": "2021"
+   }
+  ]
+ },
+ "s22": {
+  "titolo": "Vis a Vis",
+  "file": [
+   11,
+   13,
+   8,
+   8,
+   8
+  ],
+  "tmdb": [
+   {
+    "n": 1,
+    "it": "Stagione 1",
+    "en": "Season 1",
+    "ep": 11,
+    "anno": "2015"
+   },
+   {
+    "n": 2,
+    "it": "Stagione 2",
+    "en": "Season 2",
+    "ep": 13,
+    "anno": "2016"
+   },
+   {
+    "n": 3,
+    "it": "Stagione 3",
+    "en": "Season 3",
+    "ep": 8,
+    "anno": "2018"
+   },
+   {
+    "n": 4,
+    "it": "Stagione 4",
+    "en": "Season 4",
+    "ep": 8,
+    "anno": "2018"
+   }
+  ]
+ },
+ "s37": {
+  "titolo": "True Detective",
+  "file": [
+   8,
+   8,
+   8,
+   6
+  ],
+  "tmdb": [
+   {
+    "n": 0,
+    "it": "Speciali",
+    "en": "Specials",
+    "ep": 5,
+    "anno": "2014"
+   },
+   {
+    "n": 1,
+    "it": "Stagione 1",
+    "en": "Season 1",
+    "ep": 8,
+    "anno": "2014"
+   },
+   {
+    "n": 2,
+    "it": "Stagione 2",
+    "en": "Season 2",
+    "ep": 8,
+    "anno": "2015"
+   },
+   {
+    "n": 3,
+    "it": "Stagione 3",
+    "en": "Season 3",
+    "ep": 8,
+    "anno": "2019"
+   },
+   {
+    "n": 4,
+    "it": "Stagione 4",
+    "en": "Night Country",
+    "ep": 6,
+    "anno": "2024"
+   },
+   {
+    "n": 5,
+    "it": "Stagione 5",
+    "en": "Season 5",
+    "ep": 0,
+    "anno": ""
+   }
+  ]
+ },
+ "s54": {
+  "titolo": "Invincible",
+  "file": [
+   8,
+   8,
+   8,
+   8
+  ],
+  "tmdb": [
+   {
+    "n": 0,
+    "it": "Speciali",
+    "en": "Specials",
+    "ep": 1,
+    "anno": "2023"
+   },
+   {
+    "n": 1,
+    "it": "Stagione 1",
+    "en": "Season 1",
+    "ep": 8,
+    "anno": "2021"
+   },
+   {
+    "n": 2,
+    "it": "Stagione 2",
+    "en": "Season 2",
+    "ep": 8,
+    "anno": "2023"
+   },
+   {
+    "n": 3,
+    "it": "Stagione 3",
+    "en": "Season 3",
+    "ep": 8,
+    "anno": "2025"
+   },
+   {
+    "n": 4,
+    "it": "Stagione 4",
+    "en": "Season 4",
+    "ep": 8,
+    "anno": "2026"
+   },
+   {
+    "n": 5,
+    "it": "Stagione 5",
+    "en": "Season 5",
+    "ep": 8,
+    "anno": "2027"
+   }
+  ]
+ },
+ "s63": {
+  "titolo": "The Pitt",
+  "file": [
+   15,
+   15
+  ],
+  "tmdb": [
+   {
+    "n": 1,
+    "it": "Stagione 1",
+    "en": "Season 1",
+    "ep": 15,
+    "anno": "2025"
+   },
+   {
+    "n": 2,
+    "it": "Stagione 2",
+    "en": "Season 2",
+    "ep": 15,
+    "anno": "2026"
+   },
+   {
+    "n": 3,
+    "it": "Stagione 3",
+    "en": "Season 3",
+    "ep": 10,
+    "anno": "2027"
+   }
+  ]
+ },
+ "s77": {
+  "titolo": "Severance",
+  "file": [
+   9,
+   10
+  ],
+  "tmdb": [
+   {
+    "n": 0,
+    "it": "Speciali",
+    "en": "Specials",
+    "ep": 1,
+    "anno": "2021"
+   },
+   {
+    "n": 1,
+    "it": "Stagione 1",
+    "en": "Season 1",
+    "ep": 9,
+    "anno": "2022"
+   },
+   {
+    "n": 2,
+    "it": "Stagione 2",
+    "en": "Season 2",
+    "ep": 10,
+    "anno": "2025"
+   },
+   {
+    "n": 3,
+    "it": "Stagione 3",
+    "en": "Season 3",
+    "ep": 0,
+    "anno": ""
+   }
+  ]
+ },
+ "s88": {
+  "titolo": "Lupin",
+  "file": [
+   5,
+   5,
+   7,
+   8
+  ],
+  "tmdb": [
+   {
+    "n": 1,
+    "it": "Part 1",
+    "en": "Season 1",
+    "ep": 10,
+    "anno": "2021"
+   },
+   {
+    "n": 2,
+    "it": "Stagione 2",
+    "en": "Part 3",
+    "ep": 7,
+    "anno": "2023"
+   },
+   {
+    "n": 3,
+    "it": "Stagione 3",
+    "en": "Part 4",
+    "ep": 8,
+    "anno": "2026"
+   }
+  ]
+ }
+}
