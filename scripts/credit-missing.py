@@ -6,6 +6,9 @@ UA={"User-Agent":"MediaVaultBot/1.0 (personal media tracker)"}
 inp=json.load(open("scripts/credit-missing-input.json",encoding="utf-8"))
 def nn(x): return re.sub(r"[^a-z0-9 ]"," ",unicodedata.normalize("NFKD",str(x)).encode("ascii","ignore").decode().lower()).split()
 def norm(x): return " ".join(nn(x))
+def fz(x):
+    t=[re.sub(r"oo|ou","o",re.sub(r"uu","u",w)) for w in nn(x)]
+    return " ".join(sorted(t))
 def tok(x): return " ".join(sorted(nn(x)))
 def J(url,**kw):
     for t in range(3):
@@ -26,23 +29,26 @@ ANI_OFF=[0]
 DBG={}
 def ani_staff(n):
     if ANI_OFF[0]>=2: return None
-    q="query($s:String){Page(perPage:8){staff(search:$s){id name{full alternative} image{large} favourites}}}"
-    for t in range(2):
-        try:
-            r=requests.post("https://graphql.anilist.co",json={"query":q,"variables":{"s":n}},headers=UA,timeout=30)
-            if r.status_code==429:
-                ANI_OFF[0]+=1
-                if ANI_OFF[0]>=2: return None
-                time.sleep(30); continue
-            DBG.setdefault("ani_"+n,r.text[:200])
-            if not r.ok: return None
-            ANI_OFF[0]=0
-            L=[x for x in r.json()["data"]["Page"]["staff"] if any(norm(y)==norm(n) or tok(y)==tok(n) for y in [x["name"]["full"]]+(x["name"]["alternative"] or [])) and x.get("image") and x["image"].get("large") and "default" not in x["image"]["large"]]
-            if not L: return None
-            L.sort(key=lambda x:-(x["favourites"] or 0)); return {"url":L[0]["image"]["large"],"src":"anilist","note":"fav %s (%d omonimi)"%(L[0]["favourites"],len(L)),"weak":False}
-        except Exception: time.sleep(3)
-    return None
-JK_OFF=[0]
+    q="query($s:String){Page(perPage:25){staff(search:$s){id name{full alternative} image{large} favourites}}}"
+    L=[]
+    for sq in sorted(set([n]+[w for w in n.split() if len(w)>=3]),key=len,reverse=True)[:3]:
+        for t in range(2):
+            try:
+                r=requests.post("https://graphql.anilist.co",json={"query":q,"variables":{"s":sq}},headers=UA,timeout=30)
+                if r.status_code==429:
+                    ANI_OFF[0]+=1
+                    if ANI_OFF[0]>=2: return None
+                    time.sleep(30); continue
+                if not r.ok: break
+                ANI_OFF[0]=0
+                for x in r.json()["data"]["Page"]["staff"]:
+                    if any(fz(y)==fz(n) for y in [x["name"]["full"]]+(x["name"]["alternative"] or [])) and x.get("image") and x["image"].get("large") and "default" not in x["image"]["large"]: L.append(x)
+                break
+            except Exception: time.sleep(3)
+        time.sleep(1.0)
+        if L: break
+    if not L: return None
+    L.sort(key=lambda x:-(x["favourites"] or 0)); return {"url":L[0]["image"]["large"],"src":"anilist","note":"%s fav %s (%d)"%(L[0]["name"]["full"],L[0]["favourites"],len(L)),"weak":False}
 def jikan_person(n):
     if JK_OFF[0]: return None
     try: requests.get("https://api.jikan.moe/v4/people?q=x&limit=1",headers=UA,timeout=6)
@@ -63,6 +69,7 @@ def wiki(n,rx,lang="en",extra=(),core=False):
             t=p.get("title","")
             okname = (norm(re.sub(r"\(.*?\)","",t))==norm(n)) or tok(re.sub(r"\(.*?\)","",t))==tok(n) or (core and norm(n).replace(" ","") in norm(t).replace(" ",""))
             d=p.get("description") or ""
+            if re.search(r"imprint|marvel|actor|actress|footballer|singer",d,re.I) and not re.search(r"director|writer|producer|artist",d,re.I): continue
             if okname and p.get("thumbnail") and (re.search(rx,d+" "+t,re.I) or not d):
                 return {"url":p["thumbnail"]["source"],"src":"wiki-"+lang,"note":t+" | "+(d or "senza descrizione"),"weak":not d}
         time.sleep(0.4)
@@ -76,9 +83,15 @@ PERS=r"director|producer|writer|screenwriter|creator|filmmaker|author|showrunner
 def camel(n): return re.sub(r"(?<=[a-z])(?=[A-Z])"," ",n)
 def resolve(n,k):
     if k=="tmdb":
-        return tmdb_person(n) or wiki(n,PERS) or jikan_person(n)
+        tp=tmdb_person(n)
+        if tp and not tp["weak"]: return tp
+        return wiki(n,PERS) or jikan_person(n)
     if k=="staff":
-        return ani_staff(n) or tmdb_person(n) or jikan_person(n) or wiki(n,PERS+"|company|publisher|video game|studio|group") or wiki(n,PERS+"|company|group",lang="ja")
+        a=ani_staff(n)
+        if a: return a
+        tp=tmdb_person(n)
+        if tp and not tp["weak"]: return tp
+        return jikan_person(n) or wiki(n,PERS+"|company|publisher|video game|studio|group") or wiki(n,PERS+"|company|group",lang="ja")
     if k=="studio":
         return wiki(n,r"animation|anime|studio|company",extra=(n+" (company)",n+" anime studio",camel(n)+" anime"),core=True) or wiki(camel(n),r"animation|anime|studio|company",extra=(camel(n)+" anime studio",),core=True) or tmdb_company(n)
     if k=="publisher":
