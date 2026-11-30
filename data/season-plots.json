@@ -1,0 +1,450 @@
+{
+ "series": {
+  "s102_2": {
+   "titolo": "Fallout",
+   "it": "Che ne dice, signorina Maclean?",
+   "en": "What say you Ms MacLean?",
+   "ep": 8
+  },
+  "s109_3": {
+   "titolo": "Eteros Ego",
+   "it": "",
+   "en": "",
+   "ep": 8
+  },
+  "s113_2": {
+   "titolo": "Persona",
+   "it": "",
+   "en": "“Since they have taken over your memory in this world… Since others are managing your memory… So, for a new beginning… To find out who you really are… First you will lose your memory. Then you will decide what you will forget and what you will remember. Only you… And your personality.”",
+   "ep": 10
+  },
+  "s120_3": {
+   "titolo": "The Mentalist",
+   "it": "Red John colpisce il cuore del CBI. Da quando il serial killer ha ucciso la famiglia di Patrick Jane, il consulente del California Bureau of Investigation ed ex finto sensitivo è diventato ossessionato dal trovare l'uomo che gli ha distrutto la vita. Ma dopo che un sospetto di omocidio viene dato alle fiamme nella sua cella e un agente del CBI viene poi incastrato come Red John, Patrick si rende conto che il suo avversario è più vicino di quanto immaginasse.",
+   "en": "Red John strikes into the heart of the CBI. Ever since the serial killer murdered Patrick Jane's family, the California Bureau of Investigation consultant and former faux-psychic has become obsessed with finding the man who destroyed his life. But after a homocide suspect is set ablaze in his jail cell and a CBI agent is later framed as Red John, Patrick realizes his adversary is closer than he imagined.",
+   "ep": 24
+  },
+  "s13_3": {
+   "titolo": "Squid Game",
+   "it": "Gi-hun è devastato dalla perdita del suo migliore amico e sprofonda in disperazione dopo aver scoperto che il Game Master aveva nascosto la sua vera identità per infiltrarsi segretamente nel gioco.",
+   "en": "Gi-hun is devastated by the loss of his best friend and sinks into deep despair after discovering that the Game Master had hidden his true identity to secretly infiltrate the game.",
+   "ep": 6
+  },
+  "s19_5": {
+   "titolo": "The Office",
+   "it": "L'ultima stagione aveva lasciato i fan di The Office senza fiato, in trepidante attesa, e allora ecco di nuovo in servizio la stagione più chiacchierata della serie brillante premiata con l'Emmy, il cui protagonista risponde al nome di Steve Carell. A guastare il mondo degli sprovveduti travet della Dunder Mifflin arriva un nuovo carico di pungenti ridicolaggini.",
+   "en": "Michael Scott and his fellow Dunder Mifflin-ites steal customers, frame co-workers, and indulge in intra-office love affairs.",
+   "ep": 26
+  },
+  "s19_6": {
+   "titolo": "The Office",
+   "it": "Sta per sposarsi qualcuno? E cos'è questo rumore se non lo scalpiccio dei piedini di un bimbo in ufficio? Possibile che Michael sia diventato un boss mafioso? Con la Dunder Mifflin sull'orlo della bancarotta, chissà, forse non ha scelta, o forse è arrivato il momento di un cambio al vertice dell'azienda.",
+   "en": "In Season 6, the crew faces romances, marriage, parenthood, new corporate ownership, Darryl’s rise to middle management, and a ball-busting new boss.",
+   "ep": 24
+  },
+  "s19_7": {
+   "titolo": "The Office",
+   "it": "Errare è umano, ma Michael Scott irrita: è irritante, irrazionale e irrefrenabile, le caratteristiche che lo rendono… irresistibile. Ebbene sì, il vincitore del Golden Globe Steve Carell torna nei panni del capo che amerete odiare.",
+   "en": "In Season 7, Dwight is now the owner of the building, Andy is courting Erin, Jim and Pam struggle with being new parents, and past girlfriends haunt Michael.",
+   "ep": 24
+  },
+  "s20_2": {
+   "titolo": "Happy Days",
+   "it": "",
+   "en": "This is a list of episodes from the second season of Happy Days.",
+   "ep": 23
+  },
+  "s20_3": {
+   "titolo": "Happy Days",
+   "it": "",
+   "en": "",
+   "ep": 23
+  },
+  "s20_4": {
+   "titolo": "Happy Days",
+   "it": "",
+   "en": "",
+   "ep": 24
+  },
+  "s20_5": {
+   "titolo": "Happy Days",
+   "it": "",
+   "en": "",
+   "ep": 26
+  },
+  "s20_6": {
+   "titolo": "Happy Days",
+   "it": "",
+   "en": "",
+   "ep": 27
+  },
+  "s20_7": {
+   "titolo": "Happy Days",
+   "it": "",
+   "en": "",
+   "ep": 25
+  },
+  "s20_8": {
+   "titolo": "Happy Days",
+   "it": "",
+   "en": "",
+   "ep": 22
+  },
+  "s20_9": {
+   "titolo": "Happy Days",
+   "it": "",
+   "en": "",
+   "ep": 22
+  },
+  "s20_10": {
+   "titolo": "Happy Days",
+   "it": "",
+   "en": "",
+   "ep": 22
+  },
+  "s20_11": {
+   "titolo": "Happy Days",
+   "it": "",
+   "en": "",
+   "ep": 22
+  },
+  "s21_2": {
+   "titolo": "I Robinson",
+   "it": "",
+   "en": "",
+   "ep": 25
+  },
+  "s21_3": {
+   "titolo": "I Robinson",
+   "it": "",
+   "en": "",
+   "ep": 25
+  },
+  "s21_4": {
+   "titolo": "I Robinson",
+   "it": "",
+   "en": "",
+   "ep": 23
+  },
+  "s21_5": {
+   "titolo": "I Robinson",
+   "it": "",
+   "en": "",
+   "ep": 25
+  },
+  "s21_6": {
+   "titolo": "I Robinson",
+   "it": "",
+   "en": "",
+   "ep": 26
+  },
+  "s21_7": {
+   "titolo": "I Robinson",
+   "it": "",
+   "en": "",
+   "ep": 25
+  },
+  "s21_8": {
+   "titolo": "I Robinson",
+   "it": "",
+   "en": "",
+   "ep": 24
+  },
+  "s22_4": {
+   "titolo": "Vis a Vis",
+   "it": "",
+   "en": "",
+   "ep": 8
+  },
+  "s22_5": {
+   "titolo": "Vis a Vis",
+   "it": "",
+   "en": "",
+   "ep": 0
+  },
+  "s25_3": {
+   "titolo": "Ragnarok",
+   "it": "",
+   "en": "",
+   "ep": 6
+  },
+  "s28_7": {
+   "titolo": "Rick and Morty",
+   "it": "Rick e Morty sono tornati! È la settima stagione e le possibilità sono infinite: che fine ha fatto Jerry? Summer la malvagia?! E torneranno mai al liceo?! Forse no! Ma scopriamolo! Probabilmente ci sarà meno pipì rispetto alla scorsa stagione. \"Rick e Morty\", 100 anni! O almeno fino alla decima stagione!",
+   "en": "Rick and Morty are back and sounding more like themselves than ever! It's season seven, and the possibilities are endless: what's up with Jerry? EVIL Summer?! And will they ever go back to the high school?! Maybe not! But let's find out! There's probably less piss than last season. \"Rick and Morty,\" 100 years! Or at least until season 10!",
+   "ep": 10
+  },
+  "s28_9": {
+   "titolo": "Rick and Morty",
+   "it": "La stagione 9 è tutta una serie di successi garantiti. Niente schifezze generate dall'intelligenza artificiale! Solo schifezze biologiche di prima scelta, realizzate da esseri umani in carne e ossa con caratteristiche umane vere, come peli sulla schiena e cisti. Guardatela, per favore, altrimenti avremo trascurato le nostre famiglie per niente.",
+   "en": "Season 9 is all certified bangers. No AI slop! Just Grade A organic slop, made by real humans with real human traits like back hair and cysts. Please watch, or we'll have neglected our families for nothing.",
+   "ep": 10
+  },
+  "s4_2": {
+   "titolo": "Friends",
+   "it": "",
+   "en": "",
+   "ep": 24
+  },
+  "s4_3": {
+   "titolo": "Friends",
+   "it": "",
+   "en": "",
+   "ep": 25
+  },
+  "s4_4": {
+   "titolo": "Friends",
+   "it": "",
+   "en": "",
+   "ep": 23
+  },
+  "s4_5": {
+   "titolo": "Friends",
+   "it": "",
+   "en": "",
+   "ep": 23
+  },
+  "s4_6": {
+   "titolo": "Friends",
+   "it": "",
+   "en": "",
+   "ep": 23
+  },
+  "s4_7": {
+   "titolo": "Friends",
+   "it": "",
+   "en": "",
+   "ep": 23
+  },
+  "s4_8": {
+   "titolo": "Friends",
+   "it": "",
+   "en": "",
+   "ep": 23
+  },
+  "s4_9": {
+   "titolo": "Friends",
+   "it": "",
+   "en": "",
+   "ep": 23
+  },
+  "s4_10": {
+   "titolo": "Friends",
+   "it": "",
+   "en": "",
+   "ep": 17
+  },
+  "s48_8": {
+   "titolo": "The Blacklist",
+   "it": "",
+   "en": "With his back against the wall, Raymond Reddington faces his most formidable enemy yet: Elizabeth Keen. Aligned with her mother, infamous Russian spy Katarina Rostova, Liz must decide how far she is willing to go to find out why Reddington has entered her life and what his endgame really is. The fallout between Reddington and Keen will have devastating consequences for all that lie in their wake, including the Task Force they helped to create.",
+   "ep": 22
+  },
+  "s58_5": {
+   "titolo": "Fringe",
+   "it": "Fringe torna per la sua quinta e ultima stagione e regala un finale mozzafiato.",
+   "en": "Season five picks up from events depicted in season four's flash-forward episode the seemingly peaceful Observers seized control of our universe in 2015. Now, in 2036, they have become ruthless rulers who stand unopposed. What awaits in the future, however, is the Fringe Team's final stand to protect our world.",
+   "ep": 13
+  },
+  "s61_11": {
+   "titolo": "The Big Bang Theory",
+   "it": "L'undicesima stagione della sitcom The Big Bang Theory viene trasmessa in prima visione assoluta negli Stati Uniti d'America da CBS a partire dal 25 settembre 2017.\n\nIn Italia la stagione prima verrà pubblicata settimanalmente dal 24 gennaio 2018 sul servizio on demand di Mediaset Infinity TV e poi andrà in onda dal 13 febbraio 2018 su Joi, canale a pagamento della piattaforma Mediaset Premium.",
+   "en": "After years of only looking out for himself, Sheldon found Amy Farrah Fowler to be the most patient woman to ever walk the earth, and... they did it! Wedding fever continues in season 11.",
+   "ep": 24
+  },
+  "s61_12": {
+   "titolo": "The Big Bang Theory",
+   "it": "La dodicesima ed ultima stagione della sitcom The Big Bang Theory è stata trasmessa in prima visione assoluta negli Stati Uniti d'America da CBS dal 24 settembre 2018 al 16 maggio 2019. La stagione è composta da 24 episodi.",
+   "en": "Best friends and brilliant physicists Leonard Hofstadter and Sheldon Cooper are geniuses in the lab but socially challenge outside of it. Despite this, Leonard married his beautiful, street-smart neighbour, Penny. And Sheldon, after a long courtship, wed successful neurobiologist Amy. And while aerospace engineer Howard and his adorable microbiologist wife, Bernadette, explore the predicament of being married with two kids, astrophysicist Raj considers a traditional arranged marriage. As the supersmart friends solve quotidian conundrums posed by academia. Family crises and video games, their experiments in domestic bliss never fail to produce hilarious results. But all good theories arrive at a conclusion. The twelfth and final season of \"television's perpetual laughter continuum comprises\" 24 supercharged episodes that take comedy to the next dimension...and beyond.",
+   "ep": 24
+  },
+  "s63_2": {
+   "titolo": "The Pitt",
+   "it": "",
+   "en": "",
+   "ep": 15
+  },
+  "s78_2": {
+   "titolo": "Banshee",
+   "it": "",
+   "en": "",
+   "ep": 10
+  },
+  "s78_3": {
+   "titolo": "Banshee",
+   "it": "",
+   "en": "",
+   "ep": 10
+  },
+  "s78_4": {
+   "titolo": "Banshee",
+   "it": "",
+   "en": "",
+   "ep": 8
+  },
+  "s79_4": {
+   "titolo": "Silo",
+   "it": "",
+   "en": "",
+   "ep": 1
+  },
+  "s9_5": {
+   "titolo": "Dexter",
+   "it": "Dopo la morte di sua moglie Rita, Dexter viene inizialmente sospettato di essere il responsabile dell'accaduto, ma le accuse nei suoi confronti vengono presto fatte cadere.",
+   "en": "In season five, Dexter comes to terms with the aftermath of the Season 4 finale, stopping a group of serial rapists and avoiding a corrupt cop who learns his deadly secret.",
+   "ep": 12
+  },
+  "s9_6": {
+   "titolo": "Dexter",
+   "it": "Debra viene scelta al posto del sergente Batista per diventare il nuovo tenente della squadra omicidi di Miami, scatenando il disappunto di LaGuerta, che non le rende la vita facile.",
+   "en": "Season six follows Dexter's and Miami Metro's investigations into a string of bizarre ritualistic killings featuring overtly religious apocalyptic symbolism.",
+   "ep": 12
+  },
+  "s9_7": {
+   "titolo": "Dexter",
+   "it": "Debra, sconvolta dall'aver visto suo fratello uccidere Travis, chiede a Dexter spiegazioni. Lui le risponde che fin dalla morte di Rita ha molta rabbia in corpo, e che ha pugnalato l'uomo per autodifesa. Riesce a convincere la sorella a non chiamare la polizia, e insieme bruciano il corpo di Travis per occultare la scena del crimine.",
+   "en": "Season seven follows Dexter's tangles with a Ukrainian mob boss and introduces Hannah McKay, a mysterious widow with a green thumb and a checkered past.",
+   "ep": 12
+  },
+  "s9_8": {
+   "titolo": "Dexter",
+   "it": "Il rapporto tra Dexter e Debra appare irrimediabilmente compromesso. La sorella accusa inconsciamente suo fratello della scelta che ha fatto, ovvero aver ucciso LaGuerta, e in seguito a ciò ha lasciato il distintivo per diventare cacciatrice di taglie in un'agenzia privata.",
+   "en": "As Deb struggles to deal with the consequences of her actions, a mysterious woman comes to work with Miami Metro, offering first-hand information on Dexter's past.",
+   "ep": 12
+  },
+  "s97_2": {
+   "titolo": "Luther",
+   "it": "",
+   "en": "",
+   "ep": 4
+  },
+  "s97_3": {
+   "titolo": "Luther",
+   "it": "",
+   "en": "",
+   "ep": 4
+  },
+  "s97_4": {
+   "titolo": "Luther",
+   "it": "",
+   "en": "",
+   "ep": 2
+  },
+  "s97_5": {
+   "titolo": "Luther",
+   "it": "",
+   "en": "",
+   "ep": 4
+  },
+  "s99_2": {
+   "titolo": "Le Bureau",
+   "it": "All'interno della DGSE opera il Bureau, un dipartimento incaricato di formare gli agenti sotto copertura dei servizi segreti francesi. Inviati in luoghi chiave in tutto il mondo, possono vivere sotto falsa identità per anni.",
+   "en": "",
+   "ep": 10
+  },
+  "s99_3": {
+   "titolo": "Le Bureau",
+   "it": "All'interno della DGSE opera il Bureau, un dipartimento incaricato di formare gli agenti sotto copertura dei servizi segreti francesi. Inviati in luoghi chiave in tutto il mondo, possono vivere sotto falsa identità per anni.",
+   "en": "",
+   "ep": 10
+  },
+  "s99_4": {
+   "titolo": "Le Bureau",
+   "it": "All'interno della DGSE opera il Bureau, un dipartimento incaricato di formare gli agenti sotto copertura dei servizi segreti francesi. Inviati in luoghi chiave in tutto il mondo, possono vivere sotto falsa identità per anni.",
+   "en": "",
+   "ep": 10
+  },
+  "s99_5": {
+   "titolo": "Le Bureau",
+   "it": "All'interno della DGSE opera il Bureau, un dipartimento incaricato di formare gli agenti sotto copertura dei servizi segreti francesi. Inviati in luoghi chiave in tutto il mondo, possono vivere sotto falsa identità per anni.",
+   "en": "",
+   "ep": 10
+  }
+ },
+ "anime": {
+  "a142_3": {
+   "label": "Psycho-Pass: Sinners of the System Case.1 - Tsumi to Batsu",
+   "mal": 37440,
+   "desc": "In the winter of 2117, a runaway vehicle crashes into the Public Safety Bureau Building. The driver is identified as Izumi Yasaka, a psychological counselor at the Sanctuary, a Latent Criminal Isolation Facility in Aomori Prefecture. But right before her interrogation, Inspector Mika Shimotsuki and Enforcer Nobuchika Ginoza are tasked with promptly escorting Yasaka back to Aomori. What awaits them there is a false paradise.\n<br><br>\n(Source: Official Website, translated by Edo)",
+   "ep": 1,
+   "year": 2019
+  },
+  "a142_4": {
+   "label": "Psycho-Pass: Sinners of the System Case.2 - First Guardian",
+   "mal": 37441,
+   "desc": "2112; the summer before Akane Tsunemori was assigned to Division One of the Public Safety Bureau's Criminal Investigation Department. Teppei Sugo, an accomplished pilot of the Defense Force's 15th Joint Task Force, joins the military operation in Okinawa. Three months later, an unmanned combat drone opens fire on the Ministry of Defense in Tokyo. Enforcer Tomomi Masaoka of CID Division One is dispatched to Sugo's military base to investigate the truth behind this case.\n<br><br>\n(Source: Official Website, translated by Edo)",
+   "ep": 1,
+   "year": 2019
+  },
+  "a142_5": {
+   "label": "Psycho-Pass: Sinners of the System Case.3 - Onshuu no Kanata ni＿＿",
+   "mal": 37442,
+   "desc": "Following the incident in the Southeast Asia Union (SEAUn) in 2116, Shinya Kogami resumes his vagrant journey. In a small South Asian nation, Kogami rescues a bus of refugees under attack by armed guerrilla forces. Among the refugees is a young lady by the name of Tenzing, who begs Kogami to teach her how to retaliate against the enemy. Just what do the girl who desires revenge and the man who has exacted revenge see as they gaze upon the edge of a world from which there is no escape?\n<br><br>\n(Source: Official Website, translated by Edo)",
+   "ep": 1,
+   "year": 2019
+  },
+  "a142_7": {
+   "label": "Psycho-Pass 3: First Inspector",
+   "mal": 40858,
+   "desc": "Tokyo, 2120. In a society overseen by the Sibyl System, Inspectors Arata Shindo and Kei Mikhail Ignatov of CID Unit One clash over truth and justice. Koichi Azusawa, the mastermind behind a string of crimes, sets his sights on the CID itself and launches an assault on the Public Safety Bureau Building. Unit One is in peril like never before—a case that will try Arata and Kei’s loyalties.\n<br><br>\nNotes: <br>\n- The three episodes were given a limited run in theaters as one film, and received a simultaneous release on Amazon Prime.\n<br><br>\n(Source: Amazon)",
+   "ep": 3,
+   "year": 2020
+  },
+  "a123_4": {
+   "label": "Kingdom Season 5",
+   "mal": 53223,
+   "desc": "The fifth season of <i>Kingdom</i>.",
+   "ep": 13,
+   "year": 2024
+  },
+  "a123_5": {
+   "label": "Kingdom Season 6",
+   "mal": 61517,
+   "desc": "The sixth season of <i>Kingdom</i>.",
+   "ep": 13,
+   "year": 2025
+  },
+  "a134_3": {
+   "label": "Mushoku Tensei: Jobless Reincarnation Season 2 Part 2",
+   "mal": 55888,
+   "desc": "Following the faceless god Hitogami's advice seems to have worked wonders for Rudeus Greyrat. After enrolling into the University of Magic as he was told, Rudeus reunites with his childhood friend Sylphiette, who put a valiant effort into curing his condition. The two grow ever closer together and decide to host a wedding party, inviting the friends they have made over the years to announce and formalize their relationship.\n<br><br>\nFor all his recent blessings, however, Rudeus' troubles are far from over. The research he is helping Shizuka Nanahoshi conduct hits a bottleneck, sending her into a deep slump much like he experienced in his previous life. Furthermore, a letter from his father, Paul, brings complications to Rudeus' relationships, and Sylphiette still knows next to nothing about his real background. In the face of these issues, Rudeus will have to apply the lessons he has learned in this new world to navigate through the challenges that come with living a life to its fullest.\n<br><br>\n(Source: MAL Rewrite)",
+   "ep": 12,
+   "year": 2024
+  },
+  "a134_4": {
+   "label": "Mushoku Tensei: Jobless Reincarnation Season 3",
+   "mal": 59193,
+   "desc": "The third season of <i>Mushoku Tensei: Isekai Ittara Honki Dasu</i>.",
+   "ep": 14,
+   "year": 2026
+  },
+  "a80_2": {
+   "label": "Blue Exorcist: Shimane Illuminati Saga",
+   "mal": 53889,
+   "desc": "At True Cross Academy, Rin Okumura unknowingly comes across the first signs that something is amiss; ordinary people have been gaining the ability to perceive the invisible creatures that roam the human realm, Assiah. While Rin sees this as an opportunity to make a new friend, his twin brother, Yukio, is more burdened than ever. Swamped with his education, exorcist duties, and teaching position, Yukio has remained silent about his awakened powers, unable to understand their scale or significance.\n<br>\nWhile Rin and his friends prepare for the annual Exorcist Certification Exam, the True Cross Order has uncovered the first artificial gate to the demonic realm of Gehenna. Witnessing its size and the advanced technology that made it possible, the exorcists realize they are now dealing with the Illuminati, an extremely wealthy and powerful organization. Moreover, the inscrutable Illuminati have planted three spies in the True Cross Order—and one may be hiding among the aspiring exorcists sworn to protect mankind from the demonic threat.<br>\n<br>\n(Source: MAL Rewrite)",
+   "ep": 12,
+   "year": 2024
+  },
+  "a80_3": {
+   "label": "Blue Exorcist: Beyond the Snow Saga",
+   "mal": 58516,
+   "desc": "Uncover the dark side of the Knights of the True Cross and the mystery of the \"Blue Night\"!<br><br>\n\nBrothers Rin and Yukio head to Lake Towada in Aomori to search for Shura, who had suddenly disappeared. There, they find Shura’s birthplace – the place where Shiro became her guardian. As their search continues, Rin and Yukio discover the fate that awaits Shura.\n<br><br>\nMeanwhile, Lightning, one of the Arch Knights, arrives at the Japan Branch of the Knights of the True Cross and begins his investigation into the Illuminati. Lightning deduces that everything began on the “Blue Night,” as he gradually steps into the dark side of the Knights of the True Cross….\n<br><br>\n(Source: Aniplex USA)",
+   "ep": 12,
+   "year": 2024
+  },
+  "a80_4": {
+   "label": "Blue Exorcist: The Blue Night Saga",
+   "mal": 59226,
+   "desc": "Yukio parts ways with Rin and makes his way to the Illuminati. In order to face Yukio, who is seeking strength and the truth, Rin decides that he must learn the secret of their birth.\nWith Mephisto’s guidance, he embarks on a journey to the past.<br><br>\n\nRin traces the footsteps of their adoptive father, Shirou Fujimoto, and birth mother, Yuri Egin.\nBut the path they took in life was harsher than Rin could have ever imagined….<br><br>\n\nWhy were children born between the Demon God Satan and a human? What was the Blue Night? And when Rin learns everything, what will be his answer?\n<br><br>\n(Source: Official Site)",
+   "ep": 12,
+   "year": 2025
+  },
+  "a257_2": {
+   "label": "Saga of Tanya the Evil Season 2",
+   "mal": 49233,
+   "desc": "The second season of <i>Youjo Senki</i>.",
+   "ep": 12,
+   "year": 2026
+  }
+ }
+}
