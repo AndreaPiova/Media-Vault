@@ -25,14 +25,20 @@ for sm in subs:
             if re.search(r"giganti|slam-dunk|one-punch|spy-x-family",u): urls.add(u)
 print(len(urls),"url candidati",flush=True)
 rep["candidati"]=sorted(urls)
-found={}
+found={}; alt={}
+cand={}
 for u in urls:
     slug=u.rsplit("/",1)[1][:-5]
     for key,(nome,vols) in WANT.items():
-        if key in slug:
-            m=re.match(r"^(?:l-)?%s(?:-vol)?-(\d+)$"%re.escape(key),slug)
-            if m and int(m.group(1)) in vols: found[(key,int(m.group(1)))]=u
-            else: rep["vicini"].setdefault(key,[]).append(slug)
+        pre="l-attacco-dei-giganti" if key=="attacco-dei-giganti" else key
+        m=re.match(r"^%s-(\d+)-(m[a-z0-9]+)-it08$"%re.escape(pre),slug)
+        if m and int(m.group(1)) in vols: cand.setdefault((key,int(m.group(1))),[]).append((slug,u))
+        elif key in slug: rep["vicini"].setdefault(key,[]).append(slug)
+def isvar(slug): return bool(re.search(r"(v\d?|cv|c)-it08$",slug))
+for k,l in cand.items():
+    l=sorted(l,key=lambda x:(isvar(x[0]),x[0]))
+    found[k]=l[0][1]; alt[k]=[x[0] for x in l]
+rep["alternative"]={"%s %d"%(k[0],k[1]):v for k,v in alt.items()}
 def img_of(u):
     r=get(u)
     if not r: return None
@@ -63,7 +69,7 @@ with ThreadPoolExecutor(6) as ex:
         if b:
             ext="png" if "png" in ct else "webp" if "webp" in ct else "jpg"
             fn="%s/%s %02d.%s"%(nome,nome,v,ext); zf.writestr(fn,b); man.append("%s | pagina: %s | immagine: %s | %d KB"%(fn,u,x,len(b)//1024))
-            rep["trovati"]["%s %d"%(nome,v)]=x
+            rep["trovati"]["%s %d"%(nome,v)]={"img":x,"pagina":u,"alternative":alt.get((key,v))}
         else: rep["mancanti"].append("%s %d (pagina trovata ma senza immagine: %s)"%(nome,v,u))
 for key,(nome,vols) in WANT.items():
     for v in vols:
