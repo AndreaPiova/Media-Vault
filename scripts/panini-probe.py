@@ -1,9 +1,13 @@
 import requests,re,json
-UA={"User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36","Accept-Language":"it-IT,it;q=0.9","Accept":"text/html,application/xhtml+xml"}
+UA={"User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36","Accept-Language":"it-IT,it;q=0.9"}
 out={}
-for k,u in {"home":"https://www.panini.it/","search":"https://www.panini.it/shp_ita_it/catalogsearch/result/?q=attacco+dei+giganti+1","search2":"https://www.panini.it/shp_ita_it/catalogsearch/result/index/?q=attacco%20dei%20giganti","sitemap":"https://www.panini.it/sitemap.xml","robots":"https://www.panini.it/robots.txt"}.items():
-    try:
-        r=requests.get(u,headers=UA,timeout=25); t=r.text
-        out[k]={"s":r.status_code,"len":len(t),"head":t[:300],"prodotti":re.findall(r'https://www\.panini\.it/shp_ita_it/[a-z0-9\-]+\.html',t)[:12],"img":re.findall(r'https://[^"\']+\.(?:jpg|png)',t)[:8]}
-    except Exception as e: out[k]={"err":str(e)[:150]}
-json.dump(out,open("data/panini-probe.json","w"),ensure_ascii=False,indent=1); print("ok")
+for k,u in {"aot1":"https://www.panini.it/shp_ita_it/l-attacco-dei-giganti-1-mgema001isbnr7-it08.html","slam11":"https://www.panini.it/shp_ita_it/slam-dunk-11-mslan011isbn-it08.html"}.items():
+    t=requests.get(u,headers=UA,timeout=40).text.replace("\\/","/").replace("&amp;","&")
+    imgs=re.findall(r'https://www\.panini\.it/media/catalog/product/[^"\'\s<>\\]+',t)
+    seen=[]
+    for x in imgs:
+        if x not in seen: seen.append(x)
+    og=re.findall(r'og:image"[^>]*content="([^"]+)"',t)+re.findall(r'content="([^"]+)"[^>]*og:image',t)
+    gal=[m.start() for m in re.finditer(r'mage/gallery/gallery',t)]
+    out[k]={"len":len(t),"og":og,"imgs":seen[:25],"gallery_ctx":[t[max(0,g-100):g+600] for g in gal[:1]],"sku":re.findall(r'"sku":"([^"]+)"',t)[:3]}
+json.dump(out,open("data/panini-page.json","w"),ensure_ascii=False,indent=1); print("ok")
