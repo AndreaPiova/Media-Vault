@@ -24,7 +24,7 @@ jobs:
       - if: always()
         run: |
           git config user.name "mediavault-bot"; git config user.email "bot@users.noreply.github.com"
-          git add data/credits-zip-report.json data/credits-zip-error.txt || true
+          git add -A data || true
           git commit -m "Credits zip: rapporto" || echo nothing
           git pull --rebase -X theirs || true
           git push
