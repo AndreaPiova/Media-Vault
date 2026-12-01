@@ -1,0 +1,26 @@
+name: Panini covers
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install requests
+      - run: python scripts/panini.py
+      - run: |
+          gh release delete panini-covers --yes --cleanup-tag || true
+          gh release create panini-covers panini-covers.zip --title "Panini covers (temporaneo)" --notes "File temporaneo"
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - if: always()
+        run: |
+          git config user.name "mediavault-bot"; git config user.email "bot@users.noreply.github.com"
+          git add -A data || true
+          git commit -m "Panini: rapporto" || echo nothing
+          git pull --rebase -X theirs || true
+          git push
