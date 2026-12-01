@@ -1,0 +1,31 @@
+name: Panini probe
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install requests
+      - run: python scripts/panini-probe.py
+        env:
+          SB_URL: ${{ secrets.SB_URL }}
+          SB_PUBKEY: ${{ secrets.SB_PUBKEY }}
+          SB_VAULT_KEY: ${{ secrets.SB_VAULT_KEY }}
+      - run: |
+          gh release delete credits-check --yes --cleanup-tag || true
+          gh release create credits-check credits-check.zip --title "Credits check (temporaneo)" --notes "File temporaneo per verifica"
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - if: always()
+        run: |
+          git config user.name "mediavault-bot"; git config user.email "bot@users.noreply.github.com"
+          git add data/panini-probe.json
+          git commit -m "Panini probe: rapporto" || echo nothing
+          git pull --rebase -X theirs || true
+          git push
+
