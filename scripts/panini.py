@@ -1,15 +1,17 @@
 import requests,re,json,io,zipfile,time,os
 from concurrent.futures import ThreadPoolExecutor
 UA={"User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36","Accept-Language":"it-IT,it;q=0.9"}
+DIAG={}
 WANT={"attacco-dei-giganti":("Attacco dei Giganti",list(range(1,35))),"slam-dunk":("Slam Dunk",[11]),"one-punch-man":("One Punch Man",[18,27,28,29,30,33]),"spy-x-family":("Spy x Family",[6,10,15])}
 def get(u,**k):
-    for t in range(3):
+    for t in range(6):
         try:
             r=requests.get(u,headers=UA,timeout=40,**k)
             if r.status_code==200: return r
-            if r.status_code in (403,429): time.sleep(5)
-        except Exception: time.sleep(3)
-DIAG={}
+            DIAG.setdefault("pagina:"+u.rsplit("/",1)[-1][:50],[]).append(str(r.status_code))
+            time.sleep(6*(t+1))
+        except Exception as e:
+            DIAG.setdefault("pagina:"+u.rsplit("/",1)[-1][:50],[]).append("ERR"); time.sleep(4)
 rep={"sitemap":[], "vicini":{}, "trovati":{}, "mancanti":[]}
 idx=get("https://www.panini.it/sitemap.xml"); subs=re.findall(r"<loc>([^<]+)</loc>",idx.text) if idx else []
 rep["sitemap"]=subs
@@ -60,12 +62,13 @@ def dl(u):
 zf=zipfile.ZipFile("panini-covers.zip","w",zipfile.ZIP_DEFLATED); man=[]
 def one(item):
     (key,v),u=item; nome=WANT[key][0]
+    time.sleep(1.5)
     c=img_of(u) or []
     for x in dict.fromkeys(c):
         b,ct=dl(x)
         if b and len(b)>25000: return key,v,u,x,b,ct
     return key,v,u,None,None,None
-with ThreadPoolExecutor(6) as ex:
+with ThreadPoolExecutor(1) as ex:
     for key,v,u,x,b,ct in ex.map(one,sorted(found.items())):
         nome=WANT[key][0]
         if b:
