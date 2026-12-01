@@ -1,0 +1,59 @@
+{
+ "home": {
+  "s": 200,
+  "len": 1379967,
+  "head": "<!doctype html>\n<html lang=\"it\">\n    <head >\n        <script>\n    var LOCALE = 'it\\u002DIT';\n    var BASE_URL = 'https\\u003A\\u002F\\u002Fwww.panini.it\\u002Fshp_ita_it\\u002F';\n    var require = {\n        'baseUrl': 'https\\u003A\\u002F\\u002Fwww.panini.it\\u002Fstatic\\u002Fversion1795421074\\u002Ffrontend\\",
+  "prodotti": [
+   "https://www.panini.it/shp_ita_it/promozioni.html",
+   "https://www.panini.it/shp_ita_it/gift-card.html",
+   "https://www.panini.it/shp_ita_it/figurine-panini.html",
+   "https://www.panini.it/shp_ita_it/fumetti.html",
+   "https://www.panini.it/shp_ita_it/planet-manga.html",
+   "https://www.panini.it/shp_ita_it/riviste-per-bambini.html",
+   "https://www.panini.it/shp_ita_it/romanzi.html",
+   "https://www.panini.it/shp_ita_it/abbonamenti.html",
+   "https://www.panini.it/shp_ita_it/anteprima.html",
+   "https://www.panini.it/shp_ita_it/merchandise.html",
+   "https://www.panini.it/shp_ita_it/promozioni.html",
+   "https://www.panini.it/shp_ita_it/gift-card.html"
+  ],
+  "img": [
+   "https://www.panini.it/media/logo/Panini.png",
+   "https://www.panini.it/media/logo/Panini.png",
+   "https://www.panini.it/media/logo/Panini.png",
+   "https://www.panini.it/media/.renditions/wysiwyg/logo-gift-card.png",
+   "https://www.panini.it/media/.renditions/wysiwyg/logo-panini-club.png",
+   "https://www.panini.it/media/.renditions/wysiwyg/logo-panini-small.png",
+   "https://www.panini.it/media/catalog/product/placeholder/default/placeholder.jpg",
+   "https://www.panini.it/media/wysiwyg/MBNNR045_NanaPunkEdition_1920x500.jpg"
+  ]
+ },
+ "search": {
+  "s": 200,
+  "len": 2342,
+  "head": "<!DOCTYPE html>\n<html>\n<head>\n    <meta name=\"robots\" content=\"noindex\">\n    <script type='text/javascript'>\n        var cookieEnabled = navigator.cookieEnabled;\n        if (!cookieEnabled) {\n            document.cookie = 'cookietest=1';\n            cookieEnabled = document.cookie.indexOf('cookietes",
+  "prodotti": [],
+  "img": []
+ },
+ "search2": {
+  "s": 200,
+  "len": 36304,
+  "head": "<!DOCTYPE html>\n<html lang=\"it\" >\n<head>\n    <meta charset=\"utf-8\" />\n<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\" />\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<meta name=\"robots\" content=\"noindex\">\n<meta id=\"queue-it_log\" data-proxyurl=\"https://logging.",
+  "prodotti": [],
+  "img": []
+ },
+ "sitemap": {
+  "s": 200,
+  "len": 1395,
+  "head": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<sitemapindex xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n<sitemap><loc>https://www.panini.it/media/shp_ita_it/figurine-e-card-sitemap.xml</loc></sitemap>\n<sitemap><loc>https://www.panini.it/media/shp_ita_it/fumetti-sitemap.xml</loc></sitemap>\n<sitemap",
+  "prodotti": [],
+  "img": []
+ },
+ "robots": {
+  "s": 200,
+  "len": 994,
+  "head": "Sitemap: https://www.panini.it/sitemap_ita.xml\r\nSitemap: https://www.panini.it/sitemap_hob_ita.xml\r\nUser-agent: *\r\nDisallow: /customer/account\r\nDisallow: /Magento_Ui/templates/\r\nAllow: /shp_ita_it/blog/\r\nDisallow: /blog/\r\nDisallow: /authors\r\nDisallow: /shp_ita_it/catalogsearch/result/\r\nDisallow: /sh",
+  "prodotti": [],
+  "img": []
+ }
+}
