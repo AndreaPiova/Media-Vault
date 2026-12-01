@@ -42,15 +42,9 @@ rep["alternative"]={"%s %d"%(k[0],k[1]):v for k,v in alt.items()}
 def img_of(u):
     r=get(u)
     if not r: return None
-    t=r.text
-    c=re.findall(r'"(?:full|img)":"(https:[^"]+?\.(?:jpg|jpeg|png|webp))"',t.replace("\\/","/"))
-    og=re.findall(r'property="og:image"\s+content="([^"]+)"',t)
-    c=[x.replace("\\/","/") for x in c]+og
-    # originale senza cache
-    outs=[]
-    for x in c:
-        orig=re.sub(r"/cache/[0-9a-f]{32}/","/",x)
-        outs.append(orig)
+    t=r.text.replace("\\/","/").replace("&amp;","&")
+    og=re.findall(r'og:image"[^>]*content="([^"]+)"',t)+re.findall(r'content="([^"]+)"[^>]*og:image',t)
+    outs=[x.split("?")[0] for x in og if "media/catalog/product" in x]
     return outs
 def dl(u):
     r=get(u)
@@ -61,7 +55,7 @@ def one(item):
     c=img_of(u) or []
     for x in dict.fromkeys(c):
         b,ct=dl(x)
-        if b and len(b)>20000: return key,v,u,x,b,ct
+        if b and len(b)>30000: return key,v,u,x,b,ct
     return key,v,u,None,None,None
 with ThreadPoolExecutor(6) as ex:
     for key,v,u,x,b,ct in ex.map(one,sorted(found.items())):
