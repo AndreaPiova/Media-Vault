@@ -8,9 +8,9 @@ inp=json.load(open("scripts/credits-zip-input.json",encoding="utf-8")); names=in
 def nn(x): return re.sub(r"[^a-z0-9 ]"," ",unicodedata.normalize("NFKD",str(x)).encode("ascii","ignore").decode().lower()).split()
 def fz(x): return " ".join(sorted(re.sub(r"oo|ou","o",re.sub(r"uu","u",w)) for w in nn(x)))
 def J(u,**kw):
-    for t in range(3):
+    for t in range(2):
         try:
-            r=requests.get(u,headers=UA,timeout=25,**kw)
+            r=requests.get(u,headers=UA,timeout=10,**kw)
             if r.status_code==429: time.sleep(15); continue
             return r.json() if r.ok else None
         except Exception: time.sleep(2)
@@ -30,7 +30,14 @@ for n in have:
     if not have[n]["fonte"]:
         u=have[n]["url"]; have[n]["fonte"]="tmdb" if "tmdb" in u else "anilist" if "anilist" in u else "wikipedia/commons" if "wiki" in u else "altro"
 # candidati nuovi per i mancanti
+OK={}
+def probe(k,u):
+    try: requests.get(u,headers=UA,timeout=6); OK[k]=True
+    except Exception: OK[k]=False
+probe('kitsu','https://kitsu.io/api/edge/people?page[limit]=1')
+print('kitsu raggiungibile:',OK['kitsu'],flush=True)
 def kitsu(n):
+    if not OK['kitsu']: return None
     j=J("https://kitsu.io/api/edge/people",params={"filter[name]":n,"page[limit]":6})
     for x in (j or {}).get("data",[]):
         a=x["attributes"]; im=(a.get("image") or {}).get("original")
@@ -45,8 +52,9 @@ def tmdbp(n):
     for x in (j or {}).get("results",[]):
         if fz(x["name"])==fz(n) and x.get("profile_path"): return {"url":"https://image.tmdb.org/t/p/w185"+x["profile_path"],"fonte":"TMDB %s (%s)"%(x["name"],x.get("known_for_department")),"pagina":"https://www.themoviedb.org/person/%d"%x["id"]}
 missing=[n for n in names if n not in have]
-new={}
+new={}; T0=time.time()
 for n in missing:
+    if time.time()-T0>900: print('tempo ricerca esaurito',flush=True); break
     r=None
     for fn in (kitsu,lambda x:wikip(x,"en"),lambda x:wikip(x,"it"),lambda x:wikip(x,"ja"),lambda x:wikip(x,"ko"),lambda x:wikip(x,"zh"),lambda x:wikip(x,"fr"),lambda x:wikip(x,"es"),tmdbp):
         try: r=fn(n)
@@ -55,9 +63,9 @@ for n in missing:
         time.sleep(0.3)
     if r: new[n]=r
 def fetch(url):
-    for t in range(3):
+    for t in range(2):
         try:
-            r=requests.get(url,headers=UA,timeout=40)
+            r=requests.get(url,headers=UA,timeout=25)
             if r.ok and r.content: 
                 ct=r.headers.get("content-type","")
                 ext="png" if "png" in ct else "webp" if "webp" in ct else "gif" if "gif" in ct else "svg" if "svg" in ct else "jpg"
@@ -66,6 +74,12 @@ def fetch(url):
     return None,None
 def safe(n): return re.sub(r"[^\w.\- ()]+","_",n).strip()
 folders={"Creatore serie":"01_serie_creatori","Regista film":"02_film_registi","Autore/creatore anime":"03_anime_autori","Studio anime":"04_anime_studi","Autore manga":"05_manga_autori","Editore manga":"06_manga_editori"}
+from concurrent.futures import ThreadPoolExecutor
+urls={}
+for n in names:
+    src=have.get(n) or new.get(n)
+    if src: urls[n]=src['url']
+with ThreadPoolExecutor(8) as ex: DL=dict(zip(urls.keys(),ex.map(fetch,urls.values())))
 rows=[]; zf=zipfile.ZipFile("credits-check.zip","w",zipfile.ZIP_DEFLATED)
 for n,d in names.items():
     ruolo=d["ruoli"][0]; fold=folders.get(ruolo,"09_altro")
@@ -74,7 +88,7 @@ for n,d in names.items():
     elif n in new: src=new[n]; stato="NUOVA da verificare"
     path=""
     if src:
-        b,ext=fetch(src["url"])
+        b,ext=DL.get(n,(None,None))
         if b:
             sub="00_NUOVE_da_verificare" if n in new and n not in have else fold
             path="%s/%s.%s"%(sub,safe(n),ext); zf.writestr(path,b)
