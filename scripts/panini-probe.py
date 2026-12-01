@@ -9,5 +9,5 @@ for k,u in {"aot3":"https://www.panini.it/shp_ita_it/l-attacco-dei-giganti-3-mge
         if x not in seen: seen.append(x)
     og=re.findall(r'og:image"[^>]*content="([^"]+)"',t)+re.findall(r'content="([^"]+)"[^>]*og:image',t)
     gal=[m.start() for m in re.finditer(r'mage/gallery/gallery',t)]
-    out[k]={"len":len(t),"og":og,"imgs":seen[:25],"gallery_ctx":[],"status":rr.status_code,"head":t[:200],"anyimg":re.findall(r"https?://[^\"\'\s<>]+\.(?:jpg|jpeg|png|webp)",t)[:15],"sku":re.findall(r'"sku":"([^"]+)"',t)[:3]}
+    out[k]={"len":len(t),"og":og,"imgs":seen[:25],"gallery_ctx":[],"status":rr.status_code,"head":t[:2400],"anyimg":re.findall(r"https?://[^\"\'\s<>]+\.(?:jpg|jpeg|png|webp)",t)[:15],"sku":re.findall(r'"sku":"([^"]+)"',t)[:3]}
 json.dump(out,open("data/panini-page.json","w"),ensure_ascii=False,indent=1); print("ok")
