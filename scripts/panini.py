@@ -1,0 +1,73 @@
+import requests,re,json,io,zipfile,time,os
+from concurrent.futures import ThreadPoolExecutor
+UA={"User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36","Accept-Language":"it-IT,it;q=0.9"}
+WANT={"attacco-dei-giganti":("Attacco dei Giganti",list(range(1,35))),"slam-dunk":("Slam Dunk",[11]),"one-punch-man":("One Punch Man",[18,27,28,29,30,33]),"spy-x-family":("Spy x Family",[6,10,15])}
+def get(u,**k):
+    for t in range(3):
+        try:
+            r=requests.get(u,headers=UA,timeout=40,**k)
+            if r.status_code==200: return r
+            if r.status_code in (403,429): time.sleep(5)
+        except Exception: time.sleep(3)
+rep={"sitemap":[], "vicini":{}, "trovati":{}, "mancanti":[]}
+idx=get("https://www.panini.it/sitemap.xml"); subs=re.findall(r"<loc>([^<]+)</loc>",idx.text) if idx else []
+rep["sitemap"]=subs
+urls=set()
+for sm in subs:
+    r=get(sm)
+    if not r: continue
+    t=r.text
+    # sitemap annidate
+    inner=re.findall(r"<loc>([^<]+\.xml)</loc>",t)
+    docs=[t]+[ (get(x).text if get(x) else "") for x in inner]
+    for d in docs:
+        for u in re.findall(r"<loc>([^<]+\.html)</loc>",d): 
+            if re.search(r"giganti|slam-dunk|one-punch|spy-x-family",u): urls.add(u)
+print(len(urls),"url candidati",flush=True)
+rep["candidati"]=sorted(urls)
+found={}
+for u in urls:
+    slug=u.rsplit("/",1)[1][:-5]
+    for key,(nome,vols) in WANT.items():
+        if key in slug:
+            m=re.match(r"^(?:l-)?%s(?:-vol)?-(\d+)$"%re.escape(key),slug)
+            if m and int(m.group(1)) in vols: found[(key,int(m.group(1)))]=u
+            else: rep["vicini"].setdefault(key,[]).append(slug)
+def img_of(u):
+    r=get(u)
+    if not r: return None
+    t=r.text
+    c=re.findall(r'"(?:full|img)":"(https:[^"]+?\.(?:jpg|jpeg|png|webp))"',t.replace("\\/","/"))
+    og=re.findall(r'property="og:image"\s+content="([^"]+)"',t)
+    c=[x.replace("\\/","/") for x in c]+og
+    # originale senza cache
+    outs=[]
+    for x in c:
+        orig=re.sub(r"/cache/[0-9a-f]{32}/","/",x)
+        outs.append(orig)
+    return outs
+def dl(u):
+    r=get(u)
+    return (r.content,r.headers.get("content-type","")) if r else (None,"")
+zf=zipfile.ZipFile("panini-covers.zip","w",zipfile.ZIP_DEFLATED); man=[]
+def one(item):
+    (key,v),u=item; nome=WANT[key][0]
+    c=img_of(u) or []
+    for x in dict.fromkeys(c):
+        b,ct=dl(x)
+        if b and len(b)>20000: return key,v,u,x,b,ct
+    return key,v,u,None,None,None
+with ThreadPoolExecutor(6) as ex:
+    for key,v,u,x,b,ct in ex.map(one,sorted(found.items())):
+        nome=WANT[key][0]
+        if b:
+            ext="png" if "png" in ct else "webp" if "webp" in ct else "jpg"
+            fn="%s/%s %02d.%s"%(nome,nome,v,ext); zf.writestr(fn,b); man.append("%s | pagina: %s | immagine: %s | %d KB"%(fn,u,x,len(b)//1024))
+            rep["trovati"]["%s %d"%(nome,v)]=x
+        else: rep["mancanti"].append("%s %d (pagina trovata ma senza immagine: %s)"%(nome,v,u))
+for key,(nome,vols) in WANT.items():
+    for v in vols:
+        if (key,v) not in found: rep["mancanti"].append("%s %d (pagina non trovata nel sito)"%(nome,v))
+zf.writestr("elenco_fonti.txt","\n".join(man)); zf.close()
+os.makedirs("data",exist_ok=True); json.dump(rep,open("data/panini-report.json","w"),ensure_ascii=False,indent=1)
+print(len(rep["trovati"]),"scaricate;",len(rep["mancanti"]),"mancanti; zip",os.path.getsize("panini-covers.zip")//1024,"KB")
