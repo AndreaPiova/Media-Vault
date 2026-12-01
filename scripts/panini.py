@@ -9,6 +9,7 @@ def get(u,**k):
             if r.status_code==200: return r
             if r.status_code in (403,429): time.sleep(5)
         except Exception: time.sleep(3)
+DIAG={}
 rep={"sitemap":[], "vicini":{}, "trovati":{}, "mancanti":[]}
 idx=get("https://www.panini.it/sitemap.xml"); subs=re.findall(r"<loc>([^<]+)</loc>",idx.text) if idx else []
 rep["sitemap"]=subs
@@ -44,18 +45,25 @@ def img_of(u):
     if not r: return None
     t=r.text.replace("\\/","/").replace("&amp;","&")
     og=re.findall(r'og:image"[^>]*content="([^"]+)"',t)+re.findall(r'content="([^"]+)"[^>]*og:image',t)
-    outs=[x.split("?")[0] for x in og if "media/catalog/product" in x]
+    outs=[]
+    for x in og:
+        if "media/catalog/product" in x:
+            b=x.split("?")[0]; outs+=[b,b+"?quality=100&fit=bounds&height=3000&width=3000&canvas=3000:3000",b+"?quality=100&fit=bounds&height=1500&width=1500&canvas=1500:1500",b.replace(".jpg",".JPG")]
     return outs
 def dl(u):
-    r=get(u)
-    return (r.content,r.headers.get("content-type","")) if r else (None,"")
+    try:
+        r=requests.get(u,headers=UA,timeout=60)
+        DIAG.setdefault(u.split("?")[0].rsplit("/",1)[-1],[]).append("%d %dKB %s"%(r.status_code,len(r.content)//1024,r.headers.get("content-type","")))
+        return (r.content,r.headers.get("content-type","")) if r.status_code==200 else (None,"")
+    except Exception as e:
+        DIAG.setdefault(u.split("?")[0].rsplit("/",1)[-1],[]).append("ERR "+str(e)[:60]); return (None,"")
 zf=zipfile.ZipFile("panini-covers.zip","w",zipfile.ZIP_DEFLATED); man=[]
 def one(item):
     (key,v),u=item; nome=WANT[key][0]
     c=img_of(u) or []
     for x in dict.fromkeys(c):
         b,ct=dl(x)
-        if b and len(b)>30000: return key,v,u,x,b,ct
+        if b and len(b)>25000: return key,v,u,x,b,ct
     return key,v,u,None,None,None
 with ThreadPoolExecutor(6) as ex:
     for key,v,u,x,b,ct in ex.map(one,sorted(found.items())):
@@ -69,5 +77,6 @@ for key,(nome,vols) in WANT.items():
     for v in vols:
         if (key,v) not in found: rep["mancanti"].append("%s %d (pagina non trovata nel sito)"%(nome,v))
 zf.writestr("elenco_fonti.txt","\n".join(man)); zf.close()
+rep["diag"]={k:v for k,v in DIAG.items()}
 os.makedirs("data",exist_ok=True); json.dump(rep,open("data/panini-report.json","w"),ensure_ascii=False,indent=1)
 print(len(rep["trovati"]),"scaricate;",len(rep["mancanti"]),"mancanti; zip",os.path.getsize("panini-covers.zip")//1024,"KB")
