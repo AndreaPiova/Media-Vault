@@ -3,12 +3,21 @@ from concurrent.futures import ThreadPoolExecutor
 UA={"User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36","Accept-Language":"it-IT,it;q=0.9"}
 DIAG={}
 WANT={"attacco-dei-giganti":("Attacco dei Giganti",list(range(1,35))),"slam-dunk":("Slam Dunk",[11]),"one-punch-man":("One Punch Man",[18,27,28,29,30,33]),"spy-x-family":("Spy x Family",[6,10,15])}
+import urllib.parse
+S=requests.Session(); S.headers.update(UA)
+def is_chal(t): return len(t)<8000 and "cookietest" in t
 def get(u,**k):
     for t in range(6):
         try:
-            r=requests.get(u,headers=UA,timeout=40,**k)
-            if r.status_code==200: return r
-            DIAG.setdefault("pagina:"+u.rsplit("/",1)[-1][:50],[]).append(str(r.status_code))
+            r=S.get(u,timeout=40,**k)
+            for _ in range(3):
+                if r.status_code==200 and is_chal(r.text):
+                    m=re.search(r"decodeURIComponent\('([^']+)'\)",r.text)
+                    if not m: break
+                    r=S.get("https://www.panini.it"+urllib.parse.unquote(m.group(1)),timeout=40)
+                else: break
+            if r.status_code==200 and not is_chal(r.text): return r
+            DIAG.setdefault("pagina:"+u.rsplit("/",1)[-1][:50],[]).append(str(r.status_code)+("c" if is_chal(r.text) else ""))
             time.sleep(6*(t+1))
         except Exception as e:
             DIAG.setdefault("pagina:"+u.rsplit("/",1)[-1][:50],[]).append("ERR"); time.sleep(4)
@@ -54,7 +63,7 @@ def img_of(u):
     return outs
 def dl(u):
     try:
-        r=requests.get(u,headers=UA,timeout=60)
+        r=S.get(u,timeout=60)
         DIAG.setdefault(u.split("?")[0].rsplit("/",1)[-1],[]).append("%d %dKB %s"%(r.status_code,len(r.content)//1024,r.headers.get("content-type","")))
         return (r.content,r.headers.get("content-type","")) if r.status_code==200 else (None,"")
     except Exception as e:
