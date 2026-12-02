@@ -1,0 +1,14 @@
+{
+ "stati": {
+  "MANCANTE": 59,
+  "NUOVA da verificare": 1,
+  "da verificare": 1,
+  "già presente": 527
+ },
+ "nuove": {
+  "Brian Yorkey": {
+   "fonte": "Wikipedia en: Brian Yorkey",
+   "pagina": "https://en.wikipedia.org/wiki/Brian_Yorkey"
+  }
+ }
+}
