@@ -100,7 +100,7 @@ try:
     order={"MANCANTE":0,"NUOVA da verificare":1,"da verificare":2,"già presente":3}
     rows.sort(key=lambda r:(order.get(r["stato"].split(" (")[0],4),r["ruolo"],r["nome"]))
     out=io.StringIO(); w=csv.DictWriter(out,fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows); zf.writestr("elenco.csv","\ufeff"+out.getvalue())
-    h=["<!doctype html><meta charset=utf-8><title>Credits MediaVault</title><style>body{font:14px system-ui;background:#0f0f1a;color:#e8e8f5}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #2a2a44;padding:6px;vertical-align:top;text-align:left}img{width:70px;height:100px;object-fit:cover;border-radius:6px;background:#222}.s-MANCANTE{color:#f87171}.s-NUOVA{color:#fbbf24}.s-da{color:#fb923c}.s-già{color:#86efac}a{color:#a78bfa}</style><h2>Foto e loghi credits (%d nomi)</h2><table><tr><th>Immagine<th>Nome<th>Ruolo<th>Titoli<th>Stato<th>Fonte</tr>"%len(rows)]
+    h=["<!doctype html><meta charset=utf-8><title>Credits MediaVault</title><style>body{font:14px system-ui;background:#0f0f1a;color:#e8e8f5}table{border-collapse:collapse;width:100%%}td,th{border-bottom:1px solid #2a2a44;padding:6px;vertical-align:top;text-align:left}img{width:70px;height:100px;object-fit:cover;border-radius:6px;background:#222}.s-MANCANTE{color:#f87171}.s-NUOVA{color:#fbbf24}.s-da{color:#fb923c}.s-già{color:#86efac}a{color:#a78bfa}</style><h2>Foto e loghi credits (%d nomi)</h2><table><tr><th>Immagine<th>Nome<th>Ruolo<th>Titoli<th>Stato<th>Fonte</tr>"%len(rows)]
     for r in rows:
         cls="s-"+r["stato"].split(" ")[0]
         img='<img src="%s" loading=lazy>'%quote(r["file"]) if r["file"] else ""
