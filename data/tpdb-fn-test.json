@@ -1,0 +1,246 @@
+{
+ "fargo": {
+  "status": 200,
+  "sec": 2.7,
+  "match": {
+   "id": "2261",
+   "title": "Fargo",
+   "year": "2014"
+  },
+  "n": 24,
+  "error": null,
+  "raw": null,
+  "primi": [
+   {
+    "id": "102939",
+    "title": "Fargo (2014)",
+    "by": "agon024",
+    "kind": "season_c",
+    "thumb": "https://images.theposterdb.com/prod/public/images/posters/optimized/shows/2261/season_c/RkVr6poUBsXU3hnQN8JcnlqvBUVbNqunI715XrcQ.jpg"
+   },
+   {
+    "id": "173641",
+    "title": "Fargo (2014)",
+    "by": "GrandSlam4Par",
+    "kind": "season_c",
+    "thumb": "https://images.theposterdb.com/prod/public/images/posters/optimized/shows/2261/season_c/E59uyFYoSbXOVp2JtF0nDA4p8yNLt3lyaH6BMF5U.jpg"
+   },
+   {
+    "id": "269959",
+    "title": "Fargo (2014)",
+    "by": "Sevi",
+    "kind": "season_c",
+    "thumb": "https://images.theposterdb.com/prod/public/images/posters/optimized/shows/2261/season_c/5YIvCcNqgsiEyuG5NSofPJVcxWgj06lMSOPbgOkf.jpg"
+   },
+   {
+    "id": "12603",
+    "title": "Fargo (2014)",
+    "by": "PeaJay18",
+    "kind": "season_c",
+    "thumb": "https://images.theposterdb.com/prod/public/images/posters/optimized/shows/2261/season_c/KpfYp25imP0BpTAOucvU13ZdSga6CP6TPUE1A5HF.jpg"
+   },
+   {
+    "id": "33786",
+    "title": "Fargo (2014)",
+    "by": "JustMartin",
+    "kind": "season_c",
+    "thumb": "https://images.theposterdb.com/prod/public/images/posters/optimized/shows/2261/season_c/GsuGM62ZoifJ64A7zahL0eMZa7Nw0SCUBuiqoZpf.jpg"
+   },
+   {
+    "id": "423223",
+    "title": "Fargo (2014)",
+    "by": "pejamas",
+    "kind": "season_c",
+    "thumb": "https://images.theposterdb.com/prod/public/images/posters/optimized/shows/2261/season_c/bBUZEc7o7E57BytfQGBTl7ESRwvgZG4jeZx2TCmf.jpg"
+   }
+  ],
+  "cand": [
+   {
+    "id": "2261",
+    "title": "Fargo",
+    "year": "2014"
+   },
+   {
+    "id": "2117200",
+    "title": "Fargo Season 1",
+    "year": "2014"
+   },
+   {
+    "id": "2125297",
+    "title": "FARGO: SEASON 5",
+    "year": ""
+   },
+   {
+    "id": "2262",
+    "title": "Tales of Wells Fargo",
+    "year": "1957"
+   }
+  ]
+ },
+ "inception": {
+  "status": 200,
+  "sec": 1.5,
+  "match": {
+   "id": "25452",
+   "title": "Inception",
+   "year": "2010"
+  },
+  "n": 24,
+  "error": null,
+  "raw": null,
+  "primi": [
+   {
+    "id": "52633",
+    "title": "Inception (2010)",
+    "by": "IntoThePosterverse",
+    "kind": "",
+    "thumb": "https://images.theposterdb.com/prod/public/images/posters/optimized/movies/25452/m1e5p4YShOrCgfgElsWUAwEe4FUoVObiqv7WA9MR.jpg"
+   },
+   {
+    "id": "16256",
+    "title": "Inception (2010)",
+    "by": "RedHeadJedi",
+    "kind": "",
+    "thumb": "https://images.theposterdb.com/prod/public/images/posters/optimized/movies/25452/d0DDw9A6gInQ0wjfKv6oFFmmH0YLnfnNenWUGxeX.jpg"
+   },
+   {
+    "id": "42930",
+    "title": "Inception (2010)",
+    "by": "ashlyfxxk",
+    "kind": "",
+    "thumb": "https://images.theposterdb.com/prod/public/images/posters/optimized/movies/25452/McOTmASmD72uioAchC0EB8AwRC2o9HewJb4UadKx.jpg"
+   },
+   {
+    "id": "13193",
+    "title": "Inception (2010)",
+    "by": "dm247",
+    "kind": "",
+    "thumb": "https://images.theposterdb.com/prod/public/images/posters/optimized/movies/25452/gmBzLwLYWIxNQ6TITitxIpJYZXfXCS0CYUuaPbEz.jpg"
+   },
+   {
+    "id": "17373",
+    "title": "Inception (2010)",
+    "by": "antcar11",
+    "kind": "",
+    "thumb": "https://images.theposterdb.com/prod/public/images/posters/optimized/movies/25452/Qho2TKZYi3YIQnWdDq3u3qfnjoaQpioL4AOUrt8y.jpg"
+   },
+   {
+    "id": "102664",
+    "title": "Inception (2010)",
+    "by": "Ccooluke",
+    "kind": "",
+    "thumb": "https://images.theposterdb.com/prod/public/images/posters/optimized/movies/25452/fSqDdP9NuLlKTbexk8OyGwSVQegqKvBIlK0MB3iC.jpg"
+   }
+  ],
+  "cand": [
+   {
+    "id": "1312681",
+    "title": "Inception",
+    "year": "2014"
+   },
+   {
+    "id": "25452",
+    "title": "Inception",
+    "year": "2010"
+   },
+   {
+    "id": "2399164",
+    "title": "Inception",
+    "year": "1980"
+   },
+   {
+    "id": "2501084",
+    "title": "Inception",
+    "year": ""
+   }
+  ]
+ },
+ "aot": {
+  "status": 200,
+  "sec": 1.1,
+  "match": {
+   "id": "11357",
+   "title": "Attack on Titan",
+   "year": "2013"
+  },
+  "n": 24,
+  "error": null,
+  "raw": null,
+  "primi": [
+   {
+    "id": "68678",
+    "title": "Attack on Titan (2013)",
+    "by": "mantecademani",
+    "kind": "season_c",
+    "thumb": "https://images.theposterdb.com/prod/public/images/posters/optimized/shows/11357/season_c/oqQdeIyRGzPWR7fsi47RucF7kjG4viwor87bGUx4.jpg"
+   },
+   {
+    "id": "26000",
+    "title": "Attack on Titan (2013)",
+    "by": "leburn98",
+    "kind": "season_c",
+    "thumb": "https://images.theposterdb.com/prod/public/images/posters/optimized/shows/11357/season_c/x8Q7XDRRC52zJTGUkHTwmdFFl401XiElc91cWNX8.jpg"
+   },
+   {
+    "id": "116991",
+    "title": "Attack on Titan (2013)",
+    "by": "Reck",
+    "kind": "season_c",
+    "thumb": "https://images.theposterdb.com/prod/public/images/posters/optimized/shows/11357/season_c/rRd5EHqkQy1xILyap5tPjeZvG6rE7V9UJ5DnexBn.jpg"
+   },
+   {
+    "id": "312247",
+    "title": "Attack on Titan (2013)",
+    "by": "MiniZaki",
+    "kind": "season_c",
+    "thumb": "https://images.theposterdb.com/prod/public/images/posters/optimized/shows/11357/season_c/nhkzfqQB8T6cq3sYszjfCYNG579g9vRavkCSTwan.jpg"
+   },
+   {
+    "id": "98841",
+    "title": "Attack on Titan (2013)",
+    "by": "Reck",
+    "kind": "season_c",
+    "thumb": "https://images.theposterdb.com/prod/public/images/posters/optimized/shows/11357/season_c/CH3YlVUArOxuTILjNNyamnmic7954yUrIAtJ0kA3.jpg"
+   },
+   {
+    "id": "154331",
+    "title": "Attack on Titan (2013)",
+    "by": "JustMartin",
+    "kind": "season_c",
+    "thumb": "https://images.theposterdb.com/prod/public/images/posters/optimized/shows/11357/season_c/HJeYsE7nPJmKHe4wAPl3i1Kg77EWdHwrBwQwIIpD.jpg"
+   }
+  ],
+  "cand": [
+   {
+    "id": "11357",
+    "title": "Attack on Titan",
+    "year": "2013"
+   },
+   {
+    "id": "1883356",
+    "title": "Attack on Titan",
+    "year": ""
+   },
+   {
+    "id": "1990100",
+    "title": "Attack on Titan Season 4 Part 3",
+    "year": "2023"
+   },
+   {
+    "id": "11360",
+    "title": "Attack on Titan: Lost Girls",
+    "year": "2017"
+   }
+  ]
+ },
+ "senza_chiave": {
+  "status": 401,
+  "sec": 0.1,
+  "match": null,
+  "n": 0,
+  "error": "non autorizzato",
+  "raw": null,
+  "primi": [],
+  "cand": []
+ }
+}
