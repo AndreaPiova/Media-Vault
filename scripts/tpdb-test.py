@@ -6,7 +6,7 @@ def call(name,params):
     try:
         r=requests.get(U+"/functions/v1/tpdb",params=params,headers={"apikey":K,"x-vault-key":V},timeout=90)
         j=r.json()
-        out[name]={"status":r.status_code,"sec":round(time.time()-t,1),"match":j.get("match"),"n":len(j.get("posters",[])),"scartati":j.get("scartati"),"tried":j.get("tried"),"err":j.get("error"),"dim":[(p["w"],p["h"]) for p in j.get("posters",[])[:5]],"cand":(j.get("candidates") or [])[:3]}
+        out[name]={"status":r.status_code,"sec":round(time.time()-t,1),"match":j.get("match"),"n":len(j.get("posters",[])),"scartati":j.get("scartati"),"tried":j.get("tried"),"dbg":(j.get("dbg") or [])[:14],"err":j.get("error"),"dim":[(p["w"],p["h"]) for p in j.get("posters",[])[:5]],"cand":(j.get("candidates") or [])[:3]}
     except Exception as e: out[name]={"err":str(e)[:200]}
 call("aot_giapponese",{"q":"Shingeki no Kyojin","type":"shows","tmdb":"1429","tt":"tv","year":"2013"})
 call("aot_solo_giapponese_senza_tmdb",{"names":"進撃の巨人|Attack on Titan","type":"shows"})
