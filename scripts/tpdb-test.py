@@ -8,8 +8,7 @@ def call(name,params):
         j=r.json()
         out[name]={"status":r.status_code,"sec":round(time.time()-t,1),"match":j.get("match"),"n":len(j.get("posters",[])),"scartati":j.get("scartati"),"tried":j.get("tried"),"dbg":(j.get("dbg") or [])[:14],"err":j.get("error"),"dim":[(p["w"],p["h"]) for p in j.get("posters",[])[:5]],"cand":(j.get("candidates") or [])[:3]}
     except Exception as e: out[name]={"err":str(e)[:200]}
-call("aot_giapponese",{"q":"Shingeki no Kyojin","type":"shows","tmdb":"1429","tt":"tv","year":"2013"})
-call("aot_solo_giapponese_senza_tmdb",{"names":"進撃の巨人|Attack on Titan","type":"shows"})
-call("inception",{"q":"Inception","type":"movies","tmdb":"27205","tt":"movie","year":"2010"})
-call("nome_inesistente",{"q":"zzzxqq titolo inesistente","type":"shows"})
+call("fargo_stagione_1",{"q":"Fargo","type":"shows","tmdb":"60622","tt":"tv","year":"2014","season":"1"})
+time.sleep(4)
+call("aot_stagione_2",{"q":"Attack on Titan","type":"shows","tmdb":"1429","tt":"tv","season":"2"})
 json.dump(out,open("data/tpdb-fn-test.json","w"),ensure_ascii=False,indent=1); print("ok")
