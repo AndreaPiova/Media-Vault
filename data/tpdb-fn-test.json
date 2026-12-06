@@ -1,193 +1,79 @@
 {
- "aot_giapponese": {
+ "fargo_stagione_1": {
   "status": 200,
-  "sec": 9.9,
+  "sec": 2.2,
   "match": {
-   "id": "11357",
-   "title": "Attack on Titan",
-   "year": "2013"
-  },
-  "n": 20,
-  "scartati": 4,
-  "tried": [
-   "Shingeki no Kyojin",
-   "進撃の巨人"
-  ],
-  "dbg": [
-   "200",
-   "200",
-   "200"
-  ],
-  "err": null,
-  "dim": [
-   [
-    1000,
-    1500
-   ],
-   [
-    1400,
-    2100
-   ],
-   [
-    1500,
-    2250
-   ],
-   [
-    1400,
-    2100
-   ],
-   [
-    1000,
-    1500
-   ]
-  ],
-  "cand": [
-   {
-    "id": "3638645",
-    "title": "Shingeki no Kyojin: The Final Season - Kanketsu-hen",
-    "year": "2023"
-   },
-   {
-    "id": "939236",
-    "title": "Shingeki no Kyojin: The Final Season",
-    "year": ""
-   },
-   {
-    "id": "1615309",
-    "title": "Attack on Titan: Lost Girls",
-    "year": "2017"
-   }
-  ]
- },
- "aot_solo_giapponese_senza_tmdb": {
-  "status": 200,
-  "sec": 3.7,
-  "match": {
-   "id": "11357",
-   "title": "Attack on Titan",
-   "year": "2013"
-  },
-  "n": 4,
-  "scartati": 20,
-  "tried": [
-   "進撃の巨人"
-  ],
-  "dbg": [
-   "200",
-   "200",
-   "img429",
-   "img429",
-   "img429",
-   "img429",
-   "img429",
-   "img429",
-   "img429",
-   "img429",
-   "img429",
-   "img429",
-   "img429",
-   "img429"
-  ],
-  "err": null,
-  "dim": [
-   [
-    1000,
-    1500
-   ],
-   [
-    1400,
-    2100
-   ],
-   [
-    1500,
-    2250
-   ],
-   [
-    1000,
-    1500
-   ]
-  ],
-  "cand": [
-   {
-    "id": "3412354",
-    "title": "進撃の巨人 The Final Season 完結編（後編）",
-    "year": "2023"
-   },
-   {
-    "id": "1908422",
-    "title": "進撃の巨人ー特別総集編ー",
-    "year": "2023"
-   },
-   {
-    "id": "3412353",
-    "title": "進撃の巨人 The Final Season 完結編（前編）",
-    "year": "2023"
-   }
-  ]
- },
- "inception": {
-  "status": 200,
-  "sec": 3.0,
-  "match": {
-   "id": "25452",
-   "title": "Inception",
-   "year": "2010"
+   "id": "2117200",
+   "title": "Fargo Season 1",
+   "year": "2014"
   },
   "n": 0,
-  "scartati": 24,
+  "scartati": 0,
   "tried": [
-   "Inception"
+   "Fargo"
   ],
   "dbg": [
    "200",
-   "200",
-   "img429",
-   "img429",
-   "img429",
-   "img429",
-   "img429",
-   "img429",
-   "img429",
-   "img429",
-   "img429",
-   "img429",
-   "img429",
-   "img429"
+   "200"
   ],
   "err": null,
   "dim": [],
   "cand": [
    {
-    "id": "1312681",
-    "title": "Inception",
+    "id": "2117200",
+    "title": "Fargo Season 1",
     "year": "2014"
    },
    {
-    "id": "25452",
-    "title": "Inception",
-    "year": "2010"
+    "id": "136820",
+    "title": "Klondike",
+    "year": "1960"
    },
    {
-    "id": "2399164",
-    "title": "Inception",
-    "year": "1980"
+    "id": "221382",
+    "title": "Outlaws",
+    "year": "1960"
    }
   ]
  },
- "nome_inesistente": {
+ "aot_stagione_2": {
   "status": 200,
-  "sec": 0.8,
+  "sec": 2.9,
   "match": null,
   "n": 0,
   "scartati": null,
   "tried": [
-   "zzzxqq titolo inesistente"
+   "Attack on Titan",
+   "進撃の巨人",
+   "Ataque dos Titãs",
+   "自由之翼",
+   "进击的巨人-TV动画"
   ],
   "dbg": [
+   "200",
+   "200",
+   "200",
+   "200",
    "200"
   ],
   "err": null,
   "dim": [],
-  "cand": []
+  "cand": [
+   {
+    "id": "2832695",
+    "title": "Attack on Titan OVAs",
+    "year": "2013"
+   },
+   {
+    "id": "1990100",
+    "title": "Attack on Titan Season 4 Part 3",
+    "year": "2023"
+   },
+   {
+    "id": "2536442",
+    "title": "Attack on Titan Final Season the Final Chapters",
+    "year": ""
+   }
+  ]
  }
 }
