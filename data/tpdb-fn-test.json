@@ -1,59 +1,14 @@
 {
- "fargo_stagione_1": {
+ "una_sola_prova": {
   "status": 200,
-  "sec": 1.0,
+  "sec": 1.7,
   "match": null,
   "n": 0,
   "scartati": null,
   "tried": [
-   "Fargo",
-   "雪花高离奇命案",
-   "冰血暴",
-   "FARGO/ファーゴ",
-   "Fargo: Year One"
+   "Fargo"
   ],
   "dbg": [
-   "403",
-   "403",
-   "403",
-   "403",
-   "403"
-  ],
-  "trovati": null,
-  "pagina": {},
-  "campione": "",
-  "err": null,
-  "dim": [],
-  "cand": []
- },
- "fargo_serie_intera": {
-  "status": 200,
-  "sec": 0.6,
-  "match": null,
-  "n": 0,
-  "scartati": null,
-  "tried": [
-   "Fargo",
-   "雪花高离奇命案",
-   "冰血暴",
-   "FARGO/ファーゴ",
-   "Fargo: Year One",
-   "Fargo: Year Two",
-   "Fargo: Year Three",
-   "Fargo: Year Four",
-   "Fargo: Year Five",
-   "ファーゴ"
-  ],
-  "dbg": [
-   "403",
-   "403",
-   "403",
-   "403",
-   "403",
-   "403",
-   "403",
-   "403",
-   "403",
    "403"
   ],
   "trovati": null,
