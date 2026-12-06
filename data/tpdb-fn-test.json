@@ -1,79 +1,66 @@
 {
  "fargo_stagione_1": {
   "status": 200,
-  "sec": 2.2,
-  "match": {
-   "id": "2117200",
-   "title": "Fargo Season 1",
-   "year": "2014"
-  },
-  "n": 0,
-  "scartati": 0,
-  "tried": [
-   "Fargo"
-  ],
-  "dbg": [
-   "200",
-   "200"
-  ],
-  "err": null,
-  "dim": [],
-  "cand": [
-   {
-    "id": "2117200",
-    "title": "Fargo Season 1",
-    "year": "2014"
-   },
-   {
-    "id": "136820",
-    "title": "Klondike",
-    "year": "1960"
-   },
-   {
-    "id": "221382",
-    "title": "Outlaws",
-    "year": "1960"
-   }
-  ]
- },
- "aot_stagione_2": {
-  "status": 200,
-  "sec": 2.9,
+  "sec": 1.6,
   "match": null,
   "n": 0,
   "scartati": null,
   "tried": [
-   "Attack on Titan",
-   "進撃の巨人",
-   "Ataque dos Titãs",
-   "自由之翼",
-   "进击的巨人-TV动画"
+   "Fargo",
+   "雪花高离奇命案",
+   "冰血暴",
+   "FARGO/ファーゴ",
+   "Fargo: Year One"
   ],
   "dbg": [
-   "200",
-   "200",
-   "200",
-   "200",
-   "200"
+   "403",
+   "403",
+   "403",
+   "403",
+   "403"
   ],
+  "trovati": null,
+  "pagina": {},
+  "campione": "",
   "err": null,
   "dim": [],
-  "cand": [
-   {
-    "id": "2832695",
-    "title": "Attack on Titan OVAs",
-    "year": "2013"
-   },
-   {
-    "id": "1990100",
-    "title": "Attack on Titan Season 4 Part 3",
-    "year": "2023"
-   },
-   {
-    "id": "2536442",
-    "title": "Attack on Titan Final Season the Final Chapters",
-    "year": ""
-   }
-  ]
+  "cand": []
+ },
+ "fargo_serie_intera": {
+  "status": 200,
+  "sec": 0.7,
+  "match": null,
+  "n": 0,
+  "scartati": null,
+  "tried": [
+   "Fargo",
+   "雪花高离奇命案",
+   "冰血暴",
+   "FARGO/ファーゴ",
+   "Fargo: Year One",
+   "Fargo: Year Two",
+   "Fargo: Year Three",
+   "Fargo: Year Four",
+   "Fargo: Year Five",
+   "ファーゴ"
+  ],
+  "dbg": [
+   "403",
+   "403",
+   "403",
+   "403",
+   "403",
+   "403",
+   "403",
+   "403",
+   "403",
+   "403"
+  ],
+  "trovati": null,
+  "pagina": {},
+  "campione": "",
+  "err": null,
+  "dim": [],
+  "cand": []
  }
 }
