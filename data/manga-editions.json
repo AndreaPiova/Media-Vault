@@ -112,9 +112,10 @@
         "next": null
       }
     ],
-    "lastChecked": "2026-12-06T14:20:40.181Z",
+    "lastChecked": "2026-12-07T16:51:32.375Z",
     "status": 200,
-    "via": "jina-html"
+    "via": "jina-html",
+    "error": "pagina letta ma nessuna edizione riconosciuta"
   },
   "m2": {
     "editions": [
@@ -155,7 +156,7 @@
         "last": "2026-10-28"
       }
     ],
-    "lastChecked": "2026-12-06T14:20:40.181Z",
+    "lastChecked": "2026-12-07T16:51:32.375Z",
     "status": 200,
     "via": "jina-html"
   },
@@ -171,7 +172,7 @@
         "last": "2013-11-16"
       }
     ],
-    "lastChecked": "2026-12-06T14:20:40.181Z",
+    "lastChecked": "2026-12-07T16:51:32.375Z",
     "status": 200,
     "via": "jina-html"
   },
@@ -205,7 +206,7 @@
         "last": "2023-12-21"
       }
     ],
-    "lastChecked": "2026-12-06T14:20:40.181Z",
+    "lastChecked": "2026-12-07T16:51:32.375Z",
     "status": 200,
     "via": "jina-html"
   },
@@ -302,7 +303,7 @@
         "last": "2024-08-29"
       }
     ],
-    "lastChecked": "2026-12-06T14:20:40.181Z",
+    "lastChecked": "2026-12-07T16:51:32.375Z",
     "status": 200,
     "via": "jina-html"
   },
@@ -363,7 +364,7 @@
         "last": "2025-06-05"
       }
     ],
-    "lastChecked": "2026-12-06T14:20:40.181Z",
+    "lastChecked": "2026-12-07T16:51:32.375Z",
     "status": 200,
     "via": "jina-html"
   },
@@ -379,7 +380,7 @@
         "last": "2022-03-10"
       }
     ],
-    "lastChecked": "2026-12-06T14:20:40.181Z",
+    "lastChecked": "2026-12-07T16:51:32.375Z",
     "status": 200,
     "via": "jina-html"
   },
@@ -395,7 +396,7 @@
         "last": "2011-02-13"
       }
     ],
-    "lastChecked": "2026-12-06T14:20:40.181Z",
+    "lastChecked": "2026-12-07T16:51:32.375Z",
     "status": 200,
     "via": "jina-html"
   },
@@ -420,7 +421,7 @@
         "last": "2019-07-17"
       }
     ],
-    "lastChecked": "2026-12-06T14:20:40.181Z",
+    "lastChecked": "2026-12-07T16:51:32.375Z",
     "status": 200,
     "via": "jina-html"
   },
@@ -499,7 +500,7 @@
         "last": "2022-10-27"
       }
     ],
-    "lastChecked": "2026-12-06T14:20:40.181Z",
+    "lastChecked": "2026-12-07T16:51:32.375Z",
     "status": 200,
     "via": "jina-html"
   },
@@ -533,7 +534,7 @@
         "last": "2018-11-01"
       }
     ],
-    "lastChecked": "2026-12-06T14:20:40.181Z",
+    "lastChecked": "2026-12-07T16:51:32.375Z",
     "status": 200,
     "via": "jina-html"
   },
@@ -558,14 +559,14 @@
         "last": "2020-02-27"
       }
     ],
-    "lastChecked": "2026-12-06T14:20:40.181Z",
+    "lastChecked": "2026-12-07T16:51:32.375Z",
     "status": 200,
     "via": "jina-html"
   },
   "m13": {
     "editions": [],
     "variants": [],
-    "lastChecked": "2026-12-06T14:17:09.816Z",
+    "lastChecked": "2026-12-07T16:47:21.783Z",
     "status": 200,
     "via": "jina-html",
     "error": "pagina letta ma nessuna edizione riconosciuta"
@@ -591,7 +592,7 @@
         "last": "2012-02-18"
       }
     ],
-    "lastChecked": "2026-12-06T14:20:40.181Z",
+    "lastChecked": "2026-12-07T16:51:32.375Z",
     "status": 200,
     "via": "jina-html"
   },
@@ -769,7 +770,7 @@
         "last": "2021-10-29"
       }
     ],
-    "lastChecked": "2026-12-06T14:20:40.181Z",
+    "lastChecked": "2026-12-07T16:51:32.375Z",
     "status": 200,
     "via": "jina-html"
   },
@@ -840,7 +841,7 @@
       }
     ],
     "variants": [],
-    "lastChecked": "2026-12-06T14:20:43.005Z",
+    "lastChecked": "2026-12-07T16:52:01.494Z",
     "status": 200,
     "via": "jina-html"
   },
@@ -874,7 +875,7 @@
         "last": "2019-07-11"
       }
     ],
-    "lastChecked": "2026-12-06T14:20:43.005Z",
+    "lastChecked": "2026-12-07T16:52:01.494Z",
     "status": 200,
     "via": "jina-html"
   },
@@ -890,7 +891,7 @@
         "last": "2019-07-03"
       }
     ],
-    "lastChecked": "2026-12-06T14:20:43.005Z",
+    "lastChecked": "2026-12-07T16:52:01.494Z",
     "status": 200,
     "via": "jina-html"
   },
@@ -1131,7 +1132,7 @@
         "last": "2025-09-25"
       }
     ],
-    "lastChecked": "2026-12-06T14:20:43.005Z",
+    "lastChecked": "2026-12-07T16:52:01.494Z",
     "status": 200,
     "via": "jina-html"
   },
@@ -1165,7 +1166,7 @@
         "last": "2022-10-28"
       }
     ],
-    "lastChecked": "2026-12-06T14:20:43.005Z",
+    "lastChecked": "2026-12-07T16:52:01.494Z",
     "status": 200,
     "via": "jina-html"
   },
@@ -1254,7 +1255,7 @@
       }
     ],
     "variants": [],
-    "lastChecked": "2026-12-06T14:20:44.301Z",
+    "lastChecked": "2026-12-07T16:52:15.905Z",
     "status": 200,
     "via": "jina-html"
   },
@@ -1306,7 +1307,7 @@
         "last": "2026-05-05"
       }
     ],
-    "lastChecked": "2026-12-06T14:20:44.301Z",
+    "lastChecked": "2026-12-07T16:52:15.906Z",
     "status": 200,
     "via": "jina-html"
   },
@@ -1376,7 +1377,7 @@
         "last": "2023-09-20"
       }
     ],
-    "lastChecked": "2026-12-06T14:20:44.301Z",
+    "lastChecked": "2026-12-07T16:52:15.906Z",
     "status": 200,
     "via": "jina-html"
   },
@@ -1464,7 +1465,7 @@
         "last": "2013-08-31"
       }
     ],
-    "lastChecked": "2026-12-06T14:20:44.301Z",
+    "lastChecked": "2026-12-07T16:52:15.906Z",
     "status": 200,
     "via": "jina-html"
   },
@@ -1499,7 +1500,7 @@
       }
     ],
     "variants": [],
-    "lastChecked": "2026-12-06T14:20:45.594Z",
+    "lastChecked": "2026-12-07T16:52:30.365Z",
     "status": 200,
     "via": "jina-html"
   },
@@ -1716,9 +1717,10 @@
         "next": null
       }
     ],
-    "lastChecked": "2026-12-06T14:17:44.703Z",
+    "lastChecked": "2026-12-07T16:47:55.081Z",
     "status": 200,
-    "via": "jina-html"
+    "via": "jina-html",
+    "error": "pagina letta ma nessuna edizione riconosciuta"
   },
   "m27": {
     "editions": [
@@ -1783,7 +1785,7 @@
         "next": null
       }
     ],
-    "lastChecked": "2026-12-06T14:17:53.116Z",
+    "lastChecked": "2026-12-07T16:48:03.581Z",
     "status": 200,
     "via": "jina-html"
   },
@@ -1860,9 +1862,10 @@
         "next": null
       }
     ],
-    "lastChecked": "2026-12-06T14:18:01.743Z",
+    "lastChecked": "2026-12-07T16:48:12.834Z",
     "status": 200,
-    "via": "jina-html"
+    "via": "jina-html",
+    "error": "pagina letta ma nessuna edizione riconosciuta"
   },
   "m30": {
     "editions": [
@@ -1898,7 +1901,7 @@
       }
     ],
     "variants": [],
-    "lastChecked": "2026-12-06T14:18:11.700Z",
+    "lastChecked": "2026-12-07T16:48:36.301Z",
     "status": 200,
     "via": "jina-html"
   },
@@ -1924,7 +1927,7 @@
       }
     ],
     "variants": [],
-    "lastChecked": "2026-12-06T14:20:49.475Z",
+    "lastChecked": "2026-12-07T16:53:13.711Z",
     "status": 200,
     "via": "jina-html"
   },
@@ -1967,7 +1970,7 @@
         "last": "2025-07-23"
       }
     ],
-    "lastChecked": "2026-12-06T14:20:49.475Z",
+    "lastChecked": "2026-12-07T16:53:13.711Z",
     "status": 200,
     "via": "jina-html"
   },
@@ -2073,7 +2076,7 @@
         "last": "2024-04-18"
       }
     ],
-    "lastChecked": "2026-12-06T14:20:49.475Z",
+    "lastChecked": "2026-12-07T16:53:13.711Z",
     "status": 200,
     "via": "jina-html"
   },
@@ -2090,7 +2093,7 @@
       }
     ],
     "variants": [],
-    "lastChecked": "2026-12-06T14:20:50.768Z",
+    "lastChecked": "2026-12-07T16:53:28.086Z",
     "status": 200,
     "via": "jina-html"
   },
@@ -2107,7 +2110,7 @@
         "next": null
       }
     ],
-    "lastChecked": "2026-12-06T14:18:20.264Z",
+    "lastChecked": "2026-12-07T16:48:45.015Z",
     "status": 200,
     "via": "jina-html"
   },
@@ -2224,7 +2227,7 @@
         "next": null
       }
     ],
-    "lastChecked": "2026-12-06T14:18:28.987Z",
+    "lastChecked": "2026-12-07T16:48:54.405Z",
     "status": 200,
     "via": "jina-html"
   },
@@ -2361,7 +2364,7 @@
         "next": null
       }
     ],
-    "lastChecked": "2026-12-06T14:18:37.878Z",
+    "lastChecked": "2026-12-07T16:49:03.751Z",
     "status": 200,
     "via": "jina-html"
   },
@@ -2459,9 +2462,10 @@
       }
     ],
     "variants": [],
-    "lastChecked": "2026-12-06T14:18:47.918Z",
+    "lastChecked": "2026-12-07T16:49:26.264Z",
     "status": 200,
-    "via": "jina-html"
+    "via": "jina-html",
+    "error": "pagina letta ma nessuna edizione riconosciuta"
   },
   "m38": {
     "editions": [
@@ -2490,7 +2494,7 @@
         }
       }
     ],
-    "lastChecked": "2026-12-06T14:18:56.405Z",
+    "lastChecked": "2026-12-07T16:49:34.999Z",
     "status": 200,
     "via": "jina-html"
   },
@@ -2517,7 +2521,7 @@
         "next": null
       }
     ],
-    "lastChecked": "2026-12-06T14:19:04.895Z",
+    "lastChecked": "2026-12-07T16:49:43.792Z",
     "status": 200,
     "via": "jina-html"
   },
@@ -2544,7 +2548,7 @@
         "next": null
       }
     ],
-    "lastChecked": "2026-12-06T14:19:13.250Z",
+    "lastChecked": "2026-12-07T16:49:52.515Z",
     "status": 200,
     "via": "jina-html"
   },
@@ -2601,7 +2605,7 @@
         "next": null
       }
     ],
-    "lastChecked": "2026-12-06T14:19:21.675Z",
+    "lastChecked": "2026-12-07T16:50:01.204Z",
     "status": 200,
     "via": "jina-html"
   },
@@ -2628,7 +2632,7 @@
         "next": null
       }
     ],
-    "lastChecked": "2026-12-06T14:19:29.997Z",
+    "lastChecked": "2026-12-07T16:50:09.760Z",
     "status": 200,
     "via": "jina-html"
   },
@@ -2655,7 +2659,7 @@
         "next": null
       }
     ],
-    "lastChecked": "2026-12-06T14:19:38.663Z",
+    "lastChecked": "2026-12-07T16:50:18.394Z",
     "status": 200,
     "via": "jina-html"
   },
@@ -2812,7 +2816,7 @@
         "next": null
       }
     ],
-    "lastChecked": "2026-12-06T14:19:47.055Z",
+    "lastChecked": "2026-12-07T16:50:27.001Z",
     "status": 200,
     "via": "jina-html"
   },
@@ -2833,7 +2837,7 @@
         }
       }
     ],
-    "lastChecked": "2026-12-06T14:19:55.665Z",
+    "lastChecked": "2026-12-07T16:50:35.368Z",
     "status": 200,
     "via": "jina-html"
   },
@@ -2864,7 +2868,7 @@
         "next": null
       }
     ],
-    "lastChecked": "2026-12-06T14:20:04.487Z",
+    "lastChecked": "2026-12-07T16:50:44.221Z",
     "status": 200,
     "via": "jina-html"
   },
@@ -2881,7 +2885,7 @@
         "next": null
       }
     ],
-    "lastChecked": "2026-12-06T14:20:13.001Z",
+    "lastChecked": "2026-12-07T16:50:52.644Z",
     "status": 200,
     "via": "jina-html"
   },
@@ -2898,7 +2902,7 @@
         "next": null
       }
     ],
-    "lastChecked": "2026-12-06T14:20:21.552Z",
+    "lastChecked": "2026-12-07T16:51:01.144Z",
     "status": 200,
     "via": "jina-html"
   },
@@ -2950,7 +2954,7 @@
       }
     ],
     "variants": [],
-    "lastChecked": "2026-12-06T14:20:31.463Z",
+    "lastChecked": "2026-12-07T16:51:24.256Z",
     "status": 200,
     "via": "jina-html"
   },
@@ -3030,7 +3034,7 @@
       }
     ],
     "variants": [],
-    "lastChecked": "2026-12-06T14:20:41.712Z",
+    "lastChecked": "2026-12-07T16:51:46.956Z",
     "status": 200,
     "via": "jina-html"
   },
@@ -3064,7 +3068,7 @@
         "last": "2017-02-22"
       }
     ],
-    "lastChecked": "2026-12-06T14:20:41.712Z",
+    "lastChecked": "2026-12-07T16:51:46.957Z",
     "status": 200,
     "via": "jina-html"
   },
@@ -3080,7 +3084,7 @@
         "last": "2016-09-01"
       }
     ],
-    "lastChecked": "2026-12-06T14:20:41.712Z",
+    "lastChecked": "2026-12-07T16:51:46.957Z",
     "status": 200,
     "via": "jina-html"
   },
@@ -3105,7 +3109,7 @@
         "last": "2025-11-19"
       }
     ],
-    "lastChecked": "2026-12-06T14:20:41.712Z",
+    "lastChecked": "2026-12-07T16:51:46.957Z",
     "status": 200,
     "via": "jina-html"
   },
@@ -3175,7 +3179,7 @@
         "last": "2022-09-28"
       }
     ],
-    "lastChecked": "2026-12-06T14:20:45.595Z",
+    "lastChecked": "2026-12-07T16:52:30.366Z",
     "status": 200,
     "via": "jina-html"
   },
@@ -3191,7 +3195,7 @@
         "last": "2022-09-29"
       }
     ],
-    "lastChecked": "2026-12-06T14:20:45.595Z",
+    "lastChecked": "2026-12-07T16:52:30.366Z",
     "status": 200,
     "via": "jina-html"
   },
@@ -3216,7 +3220,7 @@
         "last": "2011-12-17"
       }
     ],
-    "lastChecked": "2026-12-06T14:20:45.595Z",
+    "lastChecked": "2026-12-07T16:52:30.366Z",
     "status": 200,
     "via": "jina-html"
   },
@@ -3269,7 +3273,7 @@
       }
     ],
     "variants": [],
-    "lastChecked": "2026-12-06T14:20:46.887Z",
+    "lastChecked": "2026-12-07T16:52:44.838Z",
     "status": 200,
     "via": "jina-html"
   },
@@ -3294,7 +3298,7 @@
         "last": "2018-12-13"
       }
     ],
-    "lastChecked": "2026-12-06T14:20:46.888Z",
+    "lastChecked": "2026-12-07T16:52:44.838Z",
     "status": 200,
     "via": "jina-html"
   },
@@ -3319,13 +3323,13 @@
         "last": "2025-02-11"
       }
     ],
-    "lastChecked": "2026-12-06T14:20:46.888Z",
+    "lastChecked": "2026-12-07T16:52:44.838Z",
     "status": 200,
     "via": "jina-html"
   },
   "m61": {
     "editions": [],
-    "lastChecked": "2026-12-06T14:17:17.939Z",
+    "lastChecked": "2026-12-07T16:47:30.065Z",
     "status": 200,
     "via": "jina-html",
     "error": "pagina letta ma nessuna edizione riconosciuta"
@@ -3378,7 +3382,7 @@
         "last": "2022-10-12"
       }
     ],
-    "lastChecked": "2026-12-06T14:20:46.888Z",
+    "lastChecked": "2026-12-07T16:52:44.838Z",
     "status": 200,
     "via": "jina-html"
   },
@@ -3394,7 +3398,7 @@
         "last": "2021-11-24"
       }
     ],
-    "lastChecked": "2026-12-06T14:20:46.888Z",
+    "lastChecked": "2026-12-07T16:52:44.838Z",
     "status": 200,
     "via": "jina-html"
   },
@@ -3419,7 +3423,7 @@
         "last": "2022-03-31"
       }
     ],
-    "lastChecked": "2026-12-06T14:20:46.888Z",
+    "lastChecked": "2026-12-07T16:52:44.838Z",
     "status": 200,
     "via": "jina-html"
   },
@@ -3454,7 +3458,7 @@
       }
     ],
     "variants": [],
-    "lastChecked": "2026-12-06T14:20:48.181Z",
+    "lastChecked": "2026-12-07T16:52:59.313Z",
     "status": 200,
     "via": "jina-html"
   },
@@ -3479,7 +3483,7 @@
         "last": "2020-07-23"
       }
     ],
-    "lastChecked": "2026-12-06T14:20:48.181Z",
+    "lastChecked": "2026-12-07T16:52:59.313Z",
     "status": 200,
     "via": "jina-html"
   },
@@ -3531,7 +3535,7 @@
         "last": "2016-12-01"
       }
     ],
-    "lastChecked": "2026-12-06T14:20:48.181Z",
+    "lastChecked": "2026-12-07T16:52:59.313Z",
     "status": 200,
     "via": "jina-html"
   },
@@ -3556,7 +3560,7 @@
         "last": "2025-11-04"
       }
     ],
-    "lastChecked": "2026-12-06T14:20:48.181Z",
+    "lastChecked": "2026-12-07T16:52:59.313Z",
     "status": 200,
     "via": "jina-html"
   },
@@ -3617,7 +3621,7 @@
         "last": "2026-03-31"
       }
     ],
-    "lastChecked": "2026-12-06T14:20:48.181Z",
+    "lastChecked": "2026-12-07T16:52:59.313Z",
     "status": 200,
     "via": "jina-html"
   },
@@ -3669,13 +3673,13 @@
         "last": "2023-03-30"
       }
     ],
-    "lastChecked": "2026-12-06T14:20:48.181Z",
+    "lastChecked": "2026-12-07T16:52:59.313Z",
     "status": 200,
     "via": "jina-html"
   },
   "m73": {
     "editions": [],
-    "lastChecked": "2026-12-06T14:17:26.244Z",
+    "lastChecked": "2026-12-07T16:47:38.482Z",
     "status": 200,
     "via": "jina-html",
     "error": "pagina letta ma nessuna edizione riconosciuta"
@@ -3728,82 +3732,82 @@
         "last": "2026-11-30"
       }
     ],
-    "lastChecked": "2026-12-06T14:20:48.181Z",
+    "lastChecked": "2026-12-07T16:52:59.313Z",
     "status": 200,
     "via": "jina-html"
   },
   "m99": {
     "editions": [],
-    "lastChecked": "2026-12-06T14:17:34.743Z",
+    "lastChecked": "2026-12-07T16:47:46.910Z",
     "status": 200,
     "via": "jina-html",
     "error": "pagina letta ma nessuna edizione riconosciuta"
   },
   "watch_m50": {
-    "lastChecked": "2026-12-06T14:17:34.744Z"
+    "lastChecked": "2026-12-07T16:47:46.910Z"
   },
   "watch_m72": {
-    "lastChecked": "2026-12-06T14:17:34.744Z"
+    "lastChecked": "2026-12-07T16:47:46.910Z"
   },
   "watch_m74": {
-    "lastChecked": "2026-12-06T14:17:34.744Z"
+    "lastChecked": "2026-12-07T16:47:46.910Z"
   },
   "watch_m75": {
-    "lastChecked": "2026-12-06T14:17:34.744Z"
+    "lastChecked": "2026-12-07T16:47:46.910Z"
   },
   "watch_m76": {
-    "lastChecked": "2026-12-06T14:17:34.744Z"
+    "lastChecked": "2026-12-07T16:47:46.910Z"
   },
   "watch_m77": {
-    "lastChecked": "2026-12-06T14:17:34.744Z"
+    "lastChecked": "2026-12-07T16:47:46.910Z"
   },
   "watch_m78": {
-    "lastChecked": "2026-12-06T14:17:34.744Z"
+    "lastChecked": "2026-12-07T16:47:46.910Z"
   },
   "watch_m79": {
-    "lastChecked": "2026-12-06T14:17:34.744Z"
+    "lastChecked": "2026-12-07T16:47:46.910Z"
   },
   "watch_m80": {
-    "lastChecked": "2026-12-06T14:17:34.744Z"
+    "lastChecked": "2026-12-07T16:47:46.910Z"
   },
   "watch_m81": {
-    "lastChecked": "2026-12-06T14:17:34.744Z"
+    "lastChecked": "2026-12-07T16:47:46.910Z"
   },
   "watch_m82": {
-    "lastChecked": "2026-12-06T14:17:34.744Z"
+    "lastChecked": "2026-12-07T16:47:46.910Z"
   },
   "watch_m83": {
-    "lastChecked": "2026-12-06T14:17:34.744Z"
+    "lastChecked": "2026-12-07T16:47:46.910Z"
   },
   "watch_m84": {
-    "lastChecked": "2026-12-06T14:17:34.744Z"
+    "lastChecked": "2026-12-07T16:47:46.910Z"
   },
   "watch_m86": {
-    "lastChecked": "2026-12-06T14:17:34.744Z"
+    "lastChecked": "2026-12-07T16:47:46.910Z"
   },
   "watch_m87": {
-    "lastChecked": "2026-12-06T14:17:34.744Z"
+    "lastChecked": "2026-12-07T16:47:46.910Z"
   },
   "watch_m88": {
-    "lastChecked": "2026-12-06T14:17:34.744Z"
+    "lastChecked": "2026-12-07T16:47:46.910Z"
   },
   "watch_m89": {
-    "lastChecked": "2026-12-06T14:17:34.744Z"
+    "lastChecked": "2026-12-07T16:47:46.910Z"
   },
   "watch_m90": {
-    "lastChecked": "2026-12-06T14:17:34.744Z"
+    "lastChecked": "2026-12-07T16:47:46.910Z"
   },
   "watch_m91": {
-    "lastChecked": "2026-12-06T14:17:34.744Z"
+    "lastChecked": "2026-12-07T16:47:46.910Z"
   },
   "watch_m92": {
-    "lastChecked": "2026-12-06T14:17:34.744Z"
+    "lastChecked": "2026-12-07T16:47:46.910Z"
   },
   "watch_m93": {
-    "lastChecked": "2026-12-06T14:17:34.744Z"
+    "lastChecked": "2026-12-07T16:47:46.910Z"
   },
   "watch_m98": {
-    "lastChecked": "2026-12-06T14:17:34.744Z"
+    "lastChecked": "2026-12-07T16:47:46.910Z"
   },
   "m85": {
     "editions": [
@@ -3817,7 +3821,7 @@
         "last": "2026-11-30"
       }
     ],
-    "lastChecked": "2026-12-06T14:20:48.181Z",
+    "lastChecked": "2026-12-07T16:52:59.313Z",
     "status": 200,
     "via": "jina-html"
   }
