@@ -1,0 +1,77 @@
+name: tmp2
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install requests beautifulsoup4
+      - run: |
+          cat > t2.py <<'PY'
+          import requests,time,json,os,re
+          from bs4 import BeautifulSoup
+          H={'User-Agent':'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36','Accept-Language':'en'}
+          def g(u):
+              for i in range(3):
+                  try:
+                      r=requests.get(u,timeout=30,headers=H)
+                      if r.status_code==200: return r.text
+                  except Exception: pass
+                  time.sleep(3)
+              return ''
+          out={'a':{},'c':{},'al':{}}
+          for i in [15039,10470,28405,10863,32188,30484,22125,31051,16916,54856,42897,48561,11771,9253,8740,4155]:
+              h=g('https://myanimelist.net/anime/%d'%i)
+              t=BeautifulSoup(h,'html.parser').get_text('\n')
+              def f(k):
+                  m=re.search(k+r':\s*\n?\s*([^\n]+)',t); return m.group(1).strip() if m else None
+              rel=''
+              k=h.find('Related Entries')
+              if k>=0:
+                  seg=h[k:k+9000]; e=seg.find('Characters &amp; Voice')
+                  if e<0: e=seg.find('Characters & Voice')
+                  if e>0: seg=seg[:e]
+                  seg=re.sub(r'<a [^>]*href="https://myanimelist.net/(anime|manga)/(\d+)[^"]*"[^>]*>',lambda m:'[%s%s]'%(m.group(1)[0].upper(),m.group(2)),seg)
+                  rel=re.sub(r'\s+',' ',BeautifulSoup(seg,'html.parser').get_text(' '))[:2200]
+              ti=re.search(r'<title>\s*([^<]+)',h)
+              out['a'][i]={'title':ti.group(1).strip() if ti else None,'type':f('Type'),'eps':f('Episodes'),'aired':f('Aired'),'dur':f('Duration'),'rel':rel}
+              time.sleep(2)
+          cache={}
+          for aid in [42205,154]:
+              h=g('https://myanimelist.net/anime/%d/x/characters'%aid)
+              cids=[]
+              for m in re.finditer(r'myanimelist.net/character/(\d+)/',h):
+                  if m.group(1) not in cids: cids.append(m.group(1))
+              res=[]
+              for cid in cids[:70]:
+                  if cid not in cache:
+                      hh=g('https://myanimelist.net/character/%s'%cid)
+                      fv=re.search(r'Member Favorites:\s*([\d,]+)',hh)
+                      im=re.search(r'property="og:image"\s+content="([^"]+)"',hh) or re.search(r'content="([^"]+)"\s+property="og:image"',hh)
+                      tt=re.search(r'<title>\s*([^<]+)',hh)
+                      cache[cid]=[cid,tt.group(1).strip() if tt else None,int(fv.group(1).replace(',','')) if fv else 0,im.group(1) if im else None]
+                      time.sleep(1.5)
+                  res.append(cache[cid])
+              out['c'][aid]=sorted(res,key=lambda x:-x[2])[:20]
+              out['c'][str(aid)+'_n']=len(cids)
+          for mid in [42205,154]:
+              try:
+                  r=requests.post('https://graphql.anilist.co',json={'query':'query($m:Int){Media(idMal:$m,type:ANIME){id idMal title{romaji}}}','variables':{'m':mid}},timeout=30)
+                  out['al'][mid]=r.json()
+              except Exception as e: out['al'][mid]=str(e)
+          os.makedirs('data',exist_ok=True)
+          json.dump(out,open('data/_tmp2.json','w'),ensure_ascii=False)
+          
+          PY
+          python t2.py; rm t2.py
+      - run: |
+          git config user.name "mediavault-bot"; git config user.email "bot@users.noreply.github.com"
+          git add data/_tmp2.json
+          git commit -m "tmp2" || echo nothing
+          git pull --rebase -X theirs || true
+          git push
