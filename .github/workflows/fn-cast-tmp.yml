@@ -7,10 +7,29 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install requests
       - run: |
-          mkdir -p data
-          curl -s https://api.jikan.moe/v4/anime/64459/characters -o data/_fn_cast.json
-          head -c 300 data/_fn_cast.json
+          cat > fn.py <<'PY'
+          import requests,time,json,os
+          out={'log':[]}
+          def g(u):
+              for i in range(4):
+                  try:
+                      r=requests.get(u,timeout=30,headers={'User-Agent':'mediavault'})
+                      out['log'].append([u,r.status_code])
+                      if r.status_code==200: return r.json()
+                  except Exception as e: out['log'].append([u,str(e)[:100]])
+                  time.sleep(3)
+              return None
+          out['chars']=g('https://api.jikan.moe/v4/anime/64459/characters')
+          time.sleep(1)
+          out['anime']=g('https://api.jikan.moe/v4/anime/64459')
+          os.makedirs('data',exist_ok=True)
+          json.dump(out,open('data/_fn_cast.json','w'))
+          PY
+          python fn.py; rm fn.py
       - run: |
           git config user.name "mediavault-bot"; git config user.email "bot@users.noreply.github.com"
           git add data/_fn_cast.json
