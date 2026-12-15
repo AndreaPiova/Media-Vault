@@ -1,0 +1,50 @@
+name: fix23
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pillow
+      - run: |
+          cat > f23.py <<'PY'
+          import os,json,re
+          from PIL import Image
+          T=2/3; TOL=0.004; MAXCROP=0.08
+          rep={'changed':[],'skipped_far':[],'skipped_other':[],'ok':0}
+          for root,dirs,files in os.walk('covers'):
+              if '/variant' in root.replace('\\','/')+'/' : 
+                  rep['skipped_other'].append(root+' (variant, non toccata)'); dirs[:]=[]; continue
+              for fn in files:
+                  low=fn.lower()
+                  if not low.endswith(('.jpg','.jpeg')): continue
+                  if re.search(r'backdrop|logo|cast|photo|credit|avatar|banner',low): continue
+                  p=os.path.join(root,fn)
+                  try: im=Image.open(p); im.load()
+                  except Exception as e: rep['skipped_other'].append(p+' '+str(e)[:40]); continue
+                  w,h=im.size; r=w/h; dev=abs(r-T)/T
+                  if dev<=TOL: rep['ok']+=1; continue
+                  if dev>MAXCROP: rep['skipped_far'].append([p,w,h]); continue
+                  im=im.convert('RGB')
+                  if r>T: nw=int(round(h*T)); l=(w-nw)//2; box=(l,0,l+nw,h)
+                  else: nh=int(round(w/T)); t=(h-nh)//2; box=(0,t,w,t+nh)
+                  out=im.crop(box)
+                  out.save(p,'JPEG',quality=95,optimize=True)
+                  rep['changed'].append([p,w,h,out.size[0],out.size[1]])
+          os.makedirs('data',exist_ok=True)
+          json.dump(rep,open('data/_fix23.json','w'))
+          print(len(rep['changed']),len(rep['skipped_far']),rep['ok'])
+          
+          PY
+          python f23.py; rm f23.py
+      - run: |
+          git config user.name "mediavault-bot"; git config user.email "bot@users.noreply.github.com"
+          git add -A covers data/_fix23.json
+          git commit -m "Poster portati a 2:3" || echo nothing
+          git pull --rebase -X theirs || true
+          git push
