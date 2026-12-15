@@ -12,20 +12,18 @@ jobs:
       - run: pip install requests
       - run: |
           cat > fn.py <<'PY'
-          import requests,time,json,os
-          out={'log':[]}
-          def g(u):
-              for i in range(4):
-                  try:
-                      r=requests.get(u,timeout=30,headers={'User-Agent':'mediavault'})
-                      out['log'].append([u,r.status_code])
-                      if r.status_code==200: return r.json()
-                  except Exception as e: out['log'].append([u,str(e)[:100]])
-                  time.sleep(3)
-              return None
-          out['chars']=g('https://api.jikan.moe/v4/anime/64459/characters')
-          time.sleep(1)
-          out['anime']=g('https://api.jikan.moe/v4/anime/64459')
+          import requests,time,json,os,re
+          ids=[223082,223083,250401,250402,293293,293295,293291,299824,308177,293298,293299,293292,293294]
+          out={'log':[],'img':{}}
+          H={'User-Agent':'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36','Accept-Language':'en'}
+          for i in ids:
+              try:
+                  r=requests.get('https://myanimelist.net/character/%d'%i,timeout=30,headers=H)
+                  m=re.search(r'property="og:image"\s+content="([^"]+)"',r.text) or re.search(r'content="([^"]+)"\s+property="og:image"',r.text)
+                  out['log'].append([i,r.status_code,len(r.text)])
+                  if m: out['img'][str(i)]=m.group(1)
+              except Exception as e: out['log'].append([i,str(e)[:80]])
+              time.sleep(2)
           os.makedirs('data',exist_ok=True)
           json.dump(out,open('data/_fn_cast.json','w'))
           PY
