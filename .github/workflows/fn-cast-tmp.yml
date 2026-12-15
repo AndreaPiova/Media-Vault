@@ -1,0 +1,19 @@
+name: Fool Night cast (temp)
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p data
+          curl -s https://api.jikan.moe/v4/anime/64459/characters -o data/_fn_cast.json
+          head -c 300 data/_fn_cast.json
+      - run: |
+          git config user.name "mediavault-bot"; git config user.email "bot@users.noreply.github.com"
+          git add data/_fn_cast.json
+          git commit -m "tmp fool night cast" || echo nothing
+          git pull --rebase -X theirs || true
+          git push
