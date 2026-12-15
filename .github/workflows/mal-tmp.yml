@@ -1,0 +1,72 @@
+name: MAL tmp
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install requests beautifulsoup4
+      - run: |
+          cat > mal.py <<'PY'
+          import requests,time,json,os,re
+          from bs4 import BeautifulSoup
+          H={'User-Agent':'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36','Accept-Language':'en'}
+          ids=[820,3014,3015,52588,60480,59490,63138,59177,31240,38414,36286,41590,40206,38084,38086,34321,38085,41497,14829,20509,27525,31706,34100,42030,49703,486,1379,2175,42205,154,11757,35994,58883,58920]
+          out={'a':{},'c':{}}
+          def g(u):
+              for i in range(3):
+                  try:
+                      r=requests.get(u,timeout=30,headers=H)
+                      if r.status_code==200: return r.text
+                  except Exception: pass
+                  time.sleep(3)
+              return ''
+          def lines(html):
+              return BeautifulSoup(html,'html.parser').get_text('\n')
+          for i in ids:
+              h=g('https://myanimelist.net/anime/%d'%i)
+              if not h: out['a'][i]={'err':1}; continue
+              t=lines(h)
+              def f(k):
+                  m=re.search(k+r':\s*\n?\s*([^\n]+)',t); return m.group(1).strip() if m else None
+              ti=re.search(r'<title>([^<]+)',h)
+              rel=''
+              k=h.find('Related Entries')
+              if k<0: k=h.find('anime_detail_related_anime')
+              if k>=0:
+                  seg=h[k:k+6000]
+                  e=seg.find('Characters &amp; Voice'); 
+                  if e<0: e=seg.find('Characters & Voice')
+                  if e>0: seg=seg[:e]
+                  seg=re.sub(r'<a [^>]*href="https://myanimelist.net/(anime|manga)/(\d+)[^"]*"[^>]*>',lambda m:'[%s%s]'%(m.group(1)[0].upper(),m.group(2)),seg)
+                  rel=re.sub(r'\s+',' ',BeautifulSoup(seg,'html.parser').get_text(' '))[:1200]
+              out['a'][i]={'title':ti.group(1) if ti else None,'type':f('Type'),'eps':f('Episodes'),'aired':f('Aired'),'dur':f('Duration'),'rel':rel}
+              time.sleep(2)
+          for aid in [42205,154]:
+              h=g('https://myanimelist.net/anime/%d/x/characters'%aid) or g('https://myanimelist.net/anime/%d'%aid)
+              cids=[]
+              for m in re.finditer(r'myanimelist.net/character/(\d+)/([^"\']+)',h):
+                  if m.group(1) not in [c[0] for c in cids]: cids.append((m.group(1),m.group(2)))
+              out['c'][aid]=[]
+              for cid,nm in cids[:16]:
+                  hh=g('https://myanimelist.net/character/%s'%cid)
+                  m=re.search(r'property="og:image"\s+content="([^"]+)"',hh) or re.search(r'content="([^"]+)"\s+property="og:image"',hh)
+                  tt=re.search(r'<title>([^<]+)',hh)
+                  out['c'][aid].append([cid,nm,m.group(1) if m else None,tt.group(1) if tt else None])
+                  time.sleep(2)
+          os.makedirs('data',exist_ok=True)
+          json.dump(out,open('data/_mal_tmp.json','w'),ensure_ascii=False)
+          
+          PY
+          python mal.py; rm mal.py
+      - run: |
+          git config user.name "mediavault-bot"; git config user.email "bot@users.noreply.github.com"
+          git add data/_mal_tmp.json
+          git commit -m "tmp mal" || echo nothing
+          git pull --rebase -X theirs || true
+          git push
