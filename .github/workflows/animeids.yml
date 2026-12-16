@@ -1,0 +1,66 @@
+name: animeids
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install requests
+      - run: |
+          cat > ai.py <<'PY'
+          import requests,json,re,time,os
+          K="2dca580c2a14b55200e784d157207b4d"
+          inp=json.load(open('data/_anime_in.json'))
+          def tok(x): return [t for t in re.split(r'[^a-z0-9]+',str(x or '').lower()) if t]
+          def srch(kind,q):
+              for i in range(3):
+                  try:
+                      r=requests.get('https://api.themoviedb.org/3/search/%s'%kind,params={'api_key':K,'query':q,'language':'en-US'},timeout=20)
+                      if r.status_code==200: return r.json().get('results',[])
+                  except Exception: pass
+                  time.sleep(2)
+              return []
+          out={};unres=[]
+          for it in inp:
+              names=[]
+              for n in [it['title']]+list(it.get('alts') or []):
+                  if n and n not in names: names.append(n)
+              names=names[:4]; yr=int(it['year']) if it.get('year') else 0
+              kinds=['movie','tv'] if it['type']=='Movie' else ['tv','movie']
+              best=None
+              for kind in kinds:
+                  for q in names:
+                      for x in srch(kind,q):
+                          if 16 not in (x.get('genre_ids') or []): continue
+                          A=tok(q); B=tok((x.get('name') or x.get('title') or '')+' '+(x.get('original_name') or x.get('original_title') or ''))
+                          ov=len([t for t in A if t in B])/max(1,len(A))
+                          y=int((x.get('first_air_date') or x.get('release_date') or '0')[:4] or 0)
+                          if ov<0.6: continue
+                          if yr and y and abs(y-yr)>1: continue
+                          sc=ov-(abs(y-yr)*0.05 if yr and y else 0)
+                          if not best or sc>best[0]: best=(sc,kind,x)
+                  if best: break
+              if not best: unres.append({'id':it['id'],'title':it['title'],'year':it.get('year')}); continue
+              _,kind,x=best
+              imdb=None
+              try:
+                  r=requests.get('https://api.themoviedb.org/3/%s/%d/external_ids'%(kind,x['id']),params={'api_key':K},timeout=20); imdb=r.json().get('imdb_id') or None
+              except Exception: pass
+              out[it['id']]={'tmdb':x['id'],'kind':kind,'imdb':imdb,'match':(x.get('name') or x.get('title'))}
+              time.sleep(0.1)
+          os.makedirs('data/app',exist_ok=True)
+          json.dump({'ids':out,'unresolved':unres},open('data/app/anime-ext-ids.json','w'),ensure_ascii=False)
+          
+          PY
+          python ai.py; rm ai.py
+      - run: |
+          git config user.name "mediavault-bot"; git config user.email "bot@users.noreply.github.com"
+          git add data/app/anime-ext-ids.json
+          git commit -m "ID TMDB/IMDb anime" || echo nothing
+          git pull --rebase -X theirs || true
+          git push
