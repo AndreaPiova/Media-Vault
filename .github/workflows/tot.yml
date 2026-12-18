@@ -1,0 +1,41 @@
+name: tot
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install requests beautifulsoup4
+      - run: |
+          cat > tot.py <<'PY'
+          import requests,json,os,re,time
+          from bs4 import BeautifulSoup
+          H={'User-Agent':'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36','Accept-Language':'en'}
+          out={}
+          for i in [269, 457, 12031, 17389, 21939, 24701, 28957, 30016, 31478, 32867, 33352, 34414, 37430, 37987, 38003, 39534, 39535, 39551, 40682, 41467, 41487, 45576, 50160, 50330, 51179, 52034, 53223, 53580, 53924, 53998, 54898, 55791, 55888, 56784, 59193, 60058, 60636, 61339, 61517]:
+              h=''
+              for k in range(3):
+                  try:
+                      r=requests.get('https://myanimelist.net/anime/%d'%i,timeout=30,headers=H)
+                      if r.status_code==200: h=r.text; break
+                  except Exception: pass
+                  time.sleep(3)
+              t=BeautifulSoup(h,'html.parser').get_text('\n')
+              def f(k):
+                  m=re.search(k+r':\s*\n?\s*([^\n]+)',t); return m.group(1).strip() if m else None
+              out[i]={'type':f('Type'),'eps':f('Episodes'),'aired':f('Aired')}
+              time.sleep(1.5)
+          os.makedirs('data',exist_ok=True); json.dump(out,open('data/_tot.json','w'))
+          
+          PY
+          python tot.py; rm tot.py
+      - run: |
+          git config user.name "mediavault-bot"; git config user.email "bot@users.noreply.github.com"
+          git add data/_tot.json
+          git commit -m "tmp tot" || echo nothing
+          git pull --rebase -X theirs || true
+          git push
