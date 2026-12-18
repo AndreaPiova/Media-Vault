@@ -17,7 +17,7 @@ jobs:
           from bs4 import BeautifulSoup
           H={'User-Agent':'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36','Accept-Language':'en'}
           out={}
-          for i in [15335, 32366, 39486, 57184, 1913, 35806, 12069, 264, 265, 11077, 9032, 24347, 10999, 56425, 21329, 24687, 52747, 37442, 38249, 40542, 28069, 45649, 38349, 20021, 50275, 42916, 27821, 22297, 1566, 21659, 18849, 20651, 34534, 36275, 42894, 36538, 34591, 60302, 55823, 34136, 49236, 16694, 13055, 31665, 51995, 35678, 40206, 38085, 38086]:
+          for i in [37095,170]:
               h=''
               for k in range(3):
                   try:
@@ -31,13 +31,13 @@ jobs:
               ti=re.search(r'<title>\s*([^<]+)',h); jp=re.search(r'class="title-name[^>]*>([^<]+)',h)
               out[i]={'title':ti.group(1).strip() if ti else None,'name':jp.group(1).strip() if jp else None,'en':f('English'),'type':f('Type'),'eps':f('Episodes'),'aired':f('Aired'),'dur':f('Duration')}
               time.sleep(1.2)
-          os.makedirs('data',exist_ok=True); json.dump(out,open('data/_m3.json','w'),ensure_ascii=False)
+          os.makedirs('data',exist_ok=True); json.dump(out,open('data/_m4.json','w'),ensure_ascii=False)
           
           PY
           python m3.py; rm m3.py
       - run: |
           git config user.name "mediavault-bot"; git config user.email "bot@users.noreply.github.com"
-          git add data/_m3.json
+          git add data/_m4.json
           git commit -m "tmp m3" || echo nothing
           git pull --rebase -X theirs || true
           git push
