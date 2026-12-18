@@ -1,0 +1,53 @@
+name: m2
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install requests beautifulsoup4
+      - run: |
+          cat > m2.py <<'PY'
+          import requests,json,os,re,time
+          from bs4 import BeautifulSoup
+          H={'User-Agent':'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36','Accept-Language':'en'}
+          out={}
+          for i in [55818,59970,45576,53580]:
+              h=''
+              for k in range(3):
+                  try:
+                      r=requests.get('https://myanimelist.net/anime/%d'%i,timeout=30,headers=H)
+                      if r.status_code==200: h=r.text; break
+                  except Exception: pass
+                  time.sleep(3)
+              t=BeautifulSoup(h,'html.parser').get_text('\n')
+              def f(k):
+                  m=re.search(k+r':\s*\n?\s*([^\n]+)',t); return m.group(1).strip() if m else None
+              ti=re.search(r'<title>\s*([^<]+)',h)
+              rel=''
+              k=h.find('Related Entries')
+              if k>=0:
+                  seg=h[k:k+7000]; e=seg.find('Characters &amp; Voice')
+                  if e>0: seg=seg[:e]
+                  seg=re.sub(r'<a [^>]*href="https://myanimelist.net/(anime|manga)/(\d+)[^"]*"[^>]*>',lambda m:'[%s%s]'%(m.group(1)[0].upper(),m.group(2)),seg)
+                  rel=re.sub(r'\s+',' ',BeautifulSoup(seg,'html.parser').get_text(' '))[:900]
+              out[i]={'title':ti.group(1).strip() if ti else None,'type':f('Type'),'eps':f('Episodes'),'aired':f('Aired'),'dur':f('Duration'),'status':f('Status'),'rel':rel}
+              time.sleep(1.5)
+          try:
+              r=requests.post('https://graphql.anilist.co',json={'query':'query($m:Int){Media(idMal:$m,type:ANIME){id status episodes startDate{year month day} relations{edges{relationType node{idMal title{romaji} status format}}}}}','variables':{'m':37430}},timeout=30)
+              out['al_slime']=r.json()
+          except Exception as e: out['al_slime']=str(e)
+          os.makedirs('data',exist_ok=True); json.dump(out,open('data/_m2.json','w'),ensure_ascii=False)
+          
+          PY
+          python m2.py; rm m2.py
+      - run: |
+          git config user.name "mediavault-bot"; git config user.email "bot@users.noreply.github.com"
+          git add data/_m2.json
+          git commit -m "tmp m2" || echo nothing
+          git pull --rebase -X theirs || true
+          git push
