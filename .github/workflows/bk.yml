@@ -1,0 +1,52 @@
+name: bk
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install requests
+      - run: |
+          cat > bk.py <<'PY'
+          import requests,json,os,re,time
+          books=[["b1", "Il Piccolo Libro dell'Investimento", "John C. Bogle"], ["b2", "Il Cigno Nero", "Nassim Nicholas Taleb"], ["b3", "La Ruota del Tempo", "Robert Jordan"], ["b4", "I 4 Pilastri dell'Indipendenza Finanziaria", "Marco Casario"], ["b5", "Red Rising", "Pierce Brown"], ["b6", "Hyperion", "Dan Simmons"], ["b7", "La Torre Nera", "Stephen King"], ["b8", "Il Trono di Spade", "George R.R. Martin"], ["b9", "Padre Ricco Padre Povero", "Robert T. Kiyosaki"], ["b10", "Aqualung", "Jacopo Paliaga"], ["b11", "Orfani", "Roberto Recchioni"], ["b12", "Qwest!", "Lorenzo Magalotti"]]
+          def tok(x): return [t for t in re.split(r'[^a-z0-9]+',str(x or '').lower()) if t]
+          def ov(a,b):
+              A=tok(a); B=tok(b)
+              return len([t for t in A if t in B])/max(1,len(A))
+          out={}
+          for bid,t,a in books:
+              res={'gb':[],'ol':[]}
+              for lang in ('it',''):
+                  try:
+                      q='intitle:%s inauthor:%s'%(t,a)
+                      p={'q':q,'maxResults':8,'printType':'books'}
+                      if lang: p['langRestrict']=lang
+                      r=requests.get('https://www.googleapis.com/books/v1/volumes',params=p,timeout=30)
+                      for it in r.json().get('items',[]):
+                          v=it['volumeInfo']; isb=[x['identifier'] for x in v.get('industryIdentifiers',[]) if x['type']=='ISBN_13']
+                          sc=ov(t,v.get('title',''))*0.7+ov(a,' '.join(v.get('authors',[])))*0.3
+                          res['gb'].append({'id':it['id'],'title':v.get('title'),'auth':v.get('authors'),'lang':v.get('language'),'isbn':isb[0] if isb else None,'sc':round(sc,2),'year':(v.get('publishedDate') or '')[:4]})
+                  except Exception as e: res['gb'].append({'err':str(e)[:60]})
+                  time.sleep(1)
+              try:
+                  r=requests.get('https://openlibrary.org/search.json',params={'title':t,'author':a,'limit':6},timeout=30)
+                  for d in r.json().get('docs',[]):
+                      sc=ov(t,d.get('title',''))*0.7+ov(a,' '.join(d.get('author_name',[])))*0.3
+                      res['ol'].append({'key':d.get('key'),'title':d.get('title'),'auth':d.get('author_name'),'year':d.get('first_publish_year'),'sc':round(sc,2)})
+              except Exception as e: res['ol'].append({'err':str(e)[:60]})
+              out[bid]=res; time.sleep(1)
+          os.makedirs('data',exist_ok=True); json.dump(out,open('data/_bk.json','w'),ensure_ascii=False)
+          
+          PY
+          python bk.py; rm bk.py
+      - run: |
+          git config user.name "mediavault-bot"; git config user.email "bot@users.noreply.github.com"
+          git add data/_bk.json
+          git commit -m "tmp bk" || echo nothing
+          git pull --rebase -X theirs || true
+          git push
