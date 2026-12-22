@@ -1,0 +1,62 @@
+name: hist
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install requests beautifulsoup4
+      - run: |
+          cat > h.py <<'PY'
+          import requests,json,os,re,time
+          from bs4 import BeautifulSoup
+          H={'User-Agent':'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36','Accept-Language':'en'}
+          out={'mal':{},'lb':[],'log':[]}
+          for kind in ('anime','manga'):
+              rows=[]; off=0
+              while off<4000:
+                  try:
+                      r=requests.get('https://myanimelist.net/%slist/AndreaPiova/load.json'%kind,params={'offset':off,'status':7},headers=H,timeout=40)
+                  except Exception as e:
+                      out['log'].append([kind,off,str(e)[:60]]); break
+                  out['log'].append([kind,off,r.status_code])
+                  if r.status_code!=200: break
+                  try: d=r.json()
+                  except Exception: break
+                  if not d: break
+                  for e in d:
+                      rows.append({'id':e.get('%s_id'%kind),'title':e.get('%s_title'%kind),'status':e.get('status'),'score':e.get('score'),'finish':e.get('finish_date_string'),'start':e.get('start_date_string'),'created':e.get('created_at'),'updated':e.get('updated_at'),'type':e.get('%s_media_type_string'%kind)})
+                  off+=len(d); time.sleep(1.5)
+              out['mal'][kind]=rows
+          # Letterboxd diary
+          for page in range(1,60):
+              try:
+                  r=requests.get('https://letterboxd.com/andreapiova/films/diary/page/%d/'%page,headers=H,timeout=40)
+              except Exception as e:
+                  out['log'].append(['lb',page,str(e)[:60]]); break
+              out['log'].append(['lb',page,r.status_code])
+              if r.status_code!=200: break
+              soup=BeautifulSoup(r.text,'html.parser'); rows=soup.select('tr.diary-entry-row')
+              if not rows: break
+              for tr in rows:
+                  a=tr.select_one('td.td-day a'); href=a.get('href') if a else ''
+                  m=re.search(r'/for/(\d{4})/(\d{2})/(\d{2})/',href or '')
+                  t=tr.select_one('h3.headline-3 a') or tr.select_one('td.td-film-details h3 a')
+                  y=tr.select_one('td.td-released'); rew=tr.select_one('td.td-rewatch')
+                  out['lb'].append({'title':t.get_text(strip=True) if t else None,'year':y.get_text(strip=True) if y else None,'date':'%s-%s-%s'%m.groups() if m else None,'rewatch':bool(rew and 'icon-status-off' not in (rew.get('class') or []) and 'rewatch' in str(rew)),'slug':(t.get('href') if t else None)})
+              time.sleep(1.5)
+          os.makedirs('data',exist_ok=True); json.dump(out,open('data/_hist.json','w'),ensure_ascii=False)
+          
+          PY
+          python h.py; rm h.py
+      - run: |
+          git config user.name "mediavault-bot"; git config user.email "bot@users.noreply.github.com"
+          git add data/_hist.json
+          git commit -m "tmp hist" || echo nothing
+          git pull --rebase -X theirs || true
+          git push
