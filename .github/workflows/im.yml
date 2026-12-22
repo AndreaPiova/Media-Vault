@@ -1,0 +1,33 @@
+name: im
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install requests
+      - run: |
+          cat > im.py <<'PY'
+          import requests,json,os,urllib.parse
+          H={'User-Agent':'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36','Accept-Language':'en'}
+          out={'log':[],'rss':None}
+          t='https://rss.imdb.com/user/p.jeft24c7nwwshp7ae6nf6nmnwy/ratings'
+          for name,u in [('direct',t),('allorigins','https://api.allorigins.win/raw?url='+urllib.parse.quote(t,safe='')),('corsproxy','https://corsproxy.io/?'+urllib.parse.quote(t,safe=''))]:
+              try:
+                  r=requests.get(u,headers=H,timeout=40); out['log'].append([name,r.status_code,len(r.text)])
+                  if r.status_code==200 and '<item>' in r.text: out['rss']=[name,r.text[:300000]]; break
+              except Exception as e: out['log'].append([name,str(e)[:60]])
+          os.makedirs('data',exist_ok=True); json.dump(out,open('data/_im.json','w'),ensure_ascii=False)
+          
+          PY
+          python im.py; rm im.py
+      - run: |
+          git config user.name "mediavault-bot"; git config user.email "bot@users.noreply.github.com"
+          git add data/_im.json
+          git commit -m "tmp im" || echo nothing
+          git pull --rebase -X theirs || true
+          git push
